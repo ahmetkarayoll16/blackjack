@@ -1049,8 +1049,8 @@
 
         if (canSplit) {
           const r0 = hand.cards[0].rank;
-          const pKey = ['J', 'Q', 'K'].includes(r0) ? 'T' : r0;
-          raw = STRAT_PAIR[pKey][dIdx];
+          const pKey = ['10', 'J', 'Q', 'K'].includes(r0) ? 'T' : r0;
+          raw = STRAT_PAIR[pKey] ? STRAT_PAIR[pKey][dIdx] : 'S';
           handLabel = `${r0},${r0}`;
         } else if (isSoft) {
           if (total >= 20) raw = 'S';
