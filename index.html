@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -13,8 +13,17 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b2c'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d4af37' font-family='Georgia, serif'%3E%E2%99%A0%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg-dark: #062118;
-      --bg-felt: #0d4a36;
+      --felt-1: #13684c;
+      --felt-2: #0d4a36;
+      --felt-3: #062118;
+      --modal-bg: #0b261d;
+      --deck-1: #91242d;
+      --deck-2: #5f141b;
+      --deck-pattern: rgba(242, 220, 133, 0.16);
+      --deck-border: #f5f1e6;
+      --deck-trim: rgba(242, 220, 133, 0.72);
+      --deck-mark: #f2dc85;
+
       --gold: #d4af37;
       --gold-light: #f2dc85;
       --text: #f7f5f0;
@@ -26,6 +35,81 @@
       --card-w: clamp(72px, 20vw, 88px);
       --card-h: clamp(104px, 29vw, 128px);
       --card-anim: 0.42s;
+    }
+
+    /* Tema 1: Klasik Masa (Yeşil / Bordo) */
+    [data-theme="1"] {
+      --felt-1: #13684c;
+      --felt-2: #0d4a36;
+      --felt-3: #062118;
+      --modal-bg: #0b261d;
+      --deck-1: #91242d;
+      --deck-2: #5f141b;
+      --deck-pattern: rgba(242, 220, 133, 0.16);
+      --deck-border: #f5f1e6;
+      --deck-trim: rgba(242, 220, 133, 0.72);
+      --deck-mark: #f2dc85;
+      --muted: #b2cbc1;
+    }
+
+    /* Tema 2: Şehir Salonu (Lacivert / Gümüş-Lacivert) */
+    [data-theme="2"] {
+      --felt-1: #1d4e78;
+      --felt-2: #123352;
+      --felt-3: #081829;
+      --modal-bg: #0c1d2e;
+      --deck-1: #234978;
+      --deck-2: #0f2440;
+      --deck-pattern: rgba(214, 226, 240, 0.18);
+      --deck-border: #e6eef7;
+      --deck-trim: rgba(203, 218, 235, 0.80);
+      --deck-mark: #e6eef7;
+      --muted: #b4c7da;
+    }
+
+    /* Tema 3: Grand Masa (Bordo / Siyah-Altın) */
+    [data-theme="3"] {
+      --felt-1: #7a212e;
+      --felt-2: #52141e;
+      --felt-3: #28080e;
+      --modal-bg: #290c12;
+      --deck-1: #282a2e;
+      --deck-2: #0f1012;
+      --deck-pattern: rgba(242, 220, 133, 0.18);
+      --deck-border: #eadcb6;
+      --deck-trim: rgba(212, 175, 55, 0.85);
+      --deck-mark: #f2dc85;
+      --muted: #d8bec2;
+    }
+
+    /* Tema 4: VIP Salon (Koyu Mor / Zümrüt-Altın) */
+    [data-theme="4"] {
+      --felt-1: #4d2a6e;
+      --felt-2: #311a4a;
+      --felt-3: #180b26;
+      --modal-bg: #1d102b;
+      --deck-1: #116b4f;
+      --deck-2: #083b2b;
+      --deck-pattern: rgba(242, 220, 133, 0.20);
+      --deck-border: #f0e6cc;
+      --deck-trim: rgba(242, 220, 133, 0.82);
+      --deck-mark: #f2dc85;
+      --muted: #cbbad9;
+    }
+
+    /* Tema 5: High Roller (Siyah-Antrasit / Altın-Karbon) */
+    [data-theme="5"] {
+      --felt-1: #30343a;
+      --felt-2: #1c1f24;
+      --felt-3: #0b0d0f;
+      --modal-bg: #15171a;
+      --deck-1: #3b3525;
+      --deck-2: #171510;
+      --deck-pattern: rgba(242, 220, 133, 0.26);
+      --deck-border: #f2dc85;
+      --deck-trim: rgba(242, 220, 133, 0.90);
+      --deck-mark: #f2dc85;
+      --muted: #c2c5ca;
     }
 
     * {
@@ -42,7 +126,7 @@
       height: 100%;
       overflow: hidden;
       overscroll-behavior: none;
-      background: radial-gradient(circle at 50% 25%, #13684c 0%, var(--bg-felt) 45%, var(--bg-dark) 100%);
+      background: radial-gradient(circle at 50% 25%, var(--felt-1) 0%, var(--felt-2) 45%, var(--felt-3) 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
     }
@@ -65,7 +149,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: 16px;
@@ -77,8 +161,10 @@
     .balance-box {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.08;
       min-width: 0;
+      flex: 1;
+      gap: 2px;
     }
 
     .label-xs {
@@ -90,16 +176,51 @@
     }
 
     .balance-val {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--gold-light);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .table-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 165px;
+      margin-top: 1px;
+    }
+
+    .table-progress-text {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.35s ease;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -108,8 +229,8 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text);
       border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 13px;
+      padding: 8px 9px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -125,15 +246,15 @@
       color: #c8f9d8;
     }
 
-    /* Koç Bildirim Bandı */
+    /* Bildirim Bandı (Koç & Masa Değişimi) */
     .coach-toast {
       position: fixed;
-      top: calc(env(safe-area-inset-top) + 68px);
+      top: calc(env(safe-area-inset-top) + 78px);
       left: 50%;
       transform: translate(-50%, -8px);
       max-width: calc(100vw - 28px);
       width: fit-content;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -144,7 +265,7 @@
       transition: opacity 0.2s, transform 0.2s;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .coach-toast.show {
@@ -153,15 +274,21 @@
     }
 
     .coach-toast.ok {
-      background: rgba(17, 94, 58, 0.92);
+      background: rgba(17, 94, 58, 0.94);
       border: 1px solid #7ef2a6;
       color: #e2ffeb;
     }
 
     .coach-toast.bad {
-      background: rgba(130, 28, 34, 0.94);
+      background: rgba(130, 28, 34, 0.95);
       border: 1px solid #ff949a;
       color: #ffe3e5;
+    }
+
+    .coach-toast.gold {
+      background: rgba(74, 56, 12, 0.95);
+      border: 1px solid var(--gold-light);
+      color: #fff3c4;
     }
 
     /* Oyun Masası */
@@ -220,16 +347,17 @@
       height: 54px;
       border-radius: 6px;
       background:
-        repeating-linear-gradient(45deg, rgba(242, 220, 133, 0.16) 0 4px, transparent 4px 8px),
-        repeating-linear-gradient(-45deg, rgba(242, 220, 133, 0.16) 0 4px, transparent 4px 8px),
-        linear-gradient(155deg, #91242d 0%, #5f141b 100%);
-      border: 2px solid #f5f1e6;
-      box-shadow: inset 0 0 0 1.5px rgba(242, 220, 133, 0.72), 0 3px 6px rgba(0, 0, 0, 0.35);
+        repeating-linear-gradient(45deg, var(--deck-pattern) 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(-45deg, var(--deck-pattern) 0 4px, transparent 4px 8px),
+        linear-gradient(155deg, var(--deck-1) 0%, var(--deck-2) 100%);
+      border: 2px solid var(--deck-border);
+      box-shadow: inset 0 0 0 1.5px var(--deck-trim), 0 3px 6px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold-light);
-      font-size: 15px;
+      color: var(--deck-mark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
       font-weight: 800;
     }
 
@@ -319,9 +447,7 @@
       width: 100%;
     }
 
-    .hands-wrapper.multi-2 {
-      gap: 8px;
-    }
+    .hands-wrapper.multi-2 { gap: 8px; }
 
     .hands-wrapper.multi-3,
     .hands-wrapper.multi-4 {
@@ -380,13 +506,8 @@
       will-change: transform;
     }
 
-    .cards.compact {
-      padding-left: 34px;
-    }
-
-    .cards.compact .card {
-      margin-left: -36px;
-    }
+    .cards.compact { padding-left: 34px; }
+    .cards.compact .card { margin-left: -36px; }
 
     .hands-wrapper.multi-2 .cards {
       min-height: clamp(82px, 22vw, 102px);
@@ -401,13 +522,8 @@
       border-radius: 9px;
     }
 
-    .hands-wrapper.multi-2 .card-corner {
-      font-size: clamp(13px, 3.3vw, 15px);
-    }
-
-    .hands-wrapper.multi-2 .card-suit-mid {
-      font-size: clamp(22px, 6vw, 28px);
-    }
+    .hands-wrapper.multi-2 .card-corner { font-size: clamp(13px, 3.3vw, 15px); }
+    .hands-wrapper.multi-2 .card-suit-mid { font-size: clamp(22px, 6vw, 28px); }
 
     .hands-wrapper.multi-3 .cards,
     .hands-wrapper.multi-4 .cards {
@@ -425,14 +541,9 @@
     }
 
     .hands-wrapper.multi-3 .card-corner,
-    .hands-wrapper.multi-4 .card-corner {
-      font-size: 11px;
-    }
-
+    .hands-wrapper.multi-4 .card-corner { font-size: 11px; }
     .hands-wrapper.multi-3 .card-suit-mid,
-    .hands-wrapper.multi-4 .card-suit-mid {
-      font-size: 18px;
-    }
+    .hands-wrapper.multi-4 .card-suit-mid { font-size: 18px; }
 
     .card.red { color: var(--red); }
 
@@ -464,14 +575,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       text-align: center;
       position: relative;
       z-index: 2;
     }
 
     .status-banner {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--gold-light);
@@ -520,6 +631,13 @@
     .shoe-note {
       font-size: 11px;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shoe-note.limit-line {
+      color: var(--gold-light);
+      font-weight: 700;
+      opacity: 0.92;
     }
 
     /* Alt Kontrol Paneli */
@@ -564,6 +682,12 @@
       color: #fff;
     }
 
+    .quick-bet-btn.max-mode {
+      background: linear-gradient(180deg, #e5c35b, #b78d1f);
+      border-color: rgba(255, 240, 180, 0.72);
+      color: #1d1503;
+    }
+
     .quick-bet-btn:active { transform: scale(0.94); }
     .quick-bet-btn:disabled { opacity: 0.30; cursor: not-allowed; }
 
@@ -578,7 +702,7 @@
       aspect-ratio: 1;
       border-radius: 50%;
       border: 3px dashed rgba(255, 255, 255, 0.78);
-      font-size: clamp(13px, 3.8vw, 16px);
+      font-size: clamp(13px, 3.6vw, 15.5px);
       font-weight: 800;
       color: #fff;
       display: flex;
@@ -588,15 +712,24 @@
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
       transition: transform 0.08s;
       touch-action: manipulation;
+      font-variant-numeric: tabular-nums;
     }
 
+    .chip.wide { font-size: clamp(11px, 3.1vw, 13.5px); }
     .chip:active { transform: scale(0.9); }
     .chip:disabled { opacity: 0.30; cursor: not-allowed; }
-    .chip.c10 { background: #2c6e91; }
-    .chip.c25 { background: #1e7c4c; }
-    .chip.c50 { background: #9c3832; }
-    .chip.c100 { background: #202427; border-color: var(--gold-light); color: var(--gold-light); }
-    .chip.c500 { background: #5c3378; }
+
+    .chip.v10 { background: #2c6e91; }
+    .chip.v25 { background: #1e7c4c; }
+    .chip.v50 { background: #9c3832; }
+    .chip.v100 { background: #202427; border-color: var(--gold-light); color: var(--gold-light); }
+    .chip.v250 { background: #9c5c19; }
+    .chip.v500 { background: #5c3378; }
+    .chip.v1000 { background: #8f6f19; border-color: #fff0b8; color: #fff8db; }
+    .chip.v2000 { background: #245f6e; border-color: #cbe8ef; }
+    .chip.v2500 { background: #1f5c63; border-color: #d6f0ee; }
+    .chip.v5000 { background: #751b3d; border-color: var(--gold-light); color: #fff0c2; }
+    .chip.v10000 { background: #141518; border-color: #f2dc85; color: #f2dc85; }
 
     .btn-row {
       display: grid;
@@ -669,7 +802,7 @@
       max-width: 500px;
       max-height: 88dvh;
       overflow-y: auto;
-      background: #0b261d;
+      background: var(--modal-bg);
       border-top: 1.5px solid rgba(212, 175, 55, 0.5);
       border-radius: 22px 22px 0 0;
       padding: 16px 16px calc(env(safe-area-inset-bottom) + 18px);
@@ -749,6 +882,7 @@
 
     .stat-num.red { color: #ff999e; }
     .stat-num.green { color: #7ef2a6; }
+    .stat-num.gold { color: var(--gold-light); }
 
     .loss-list {
       display: flex;
@@ -769,9 +903,7 @@
       gap: 3px;
     }
 
-    .loss-item.mistake {
-      border-color: rgba(242, 220, 133, 0.28);
-    }
+    .loss-item.mistake { border-color: rgba(242, 220, 133, 0.28); }
 
     .loss-top {
       display: flex;
@@ -836,14 +968,31 @@
       padding: 9px 6px;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .seg-btn.active {
       background: linear-gradient(180deg, var(--gold-light), var(--gold));
       color: #1c1604;
+    }
+
+    .seg-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      flex-shrink: 0;
     }
 
     .toggle-pill {
@@ -906,6 +1055,12 @@
       <div class="balance-box">
         <span class="label-xs">Bakiye</span>
         <span class="balance-val" id="balance">$1,000</span>
+        <div class="table-progress">
+          <div class="table-progress-text" id="tableProgressText">Masa 1 · Hedef $2,500</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tableProgressFill"></div>
+          </div>
+        </div>
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="coachBtn">Koç</button>
@@ -919,7 +1074,7 @@
       <div class="shoe-area" aria-hidden="true">
         <div class="shoe-deck" id="shoeDeck">
           <div class="shoe-depth" id="shoeDepth"></div>
-          <div class="shoe-top">♠</div>
+          <div class="shoe-top" id="shoeMark">♠&#xFE0E;</div>
         </div>
         <div class="shoe-count" id="shoeCount">312</div>
       </div>
@@ -938,6 +1093,7 @@
           <span>Bahis:</span>
           <strong id="betDisplay">$0</strong>
         </div>
+        <div class="shoe-note limit-line" id="tableLimitInfo">Klasik Masa · Min $10 · Max $250</div>
         <div class="shoe-note" id="shoeInfo">Avrupa · 6 Deste · 312 Kart</div>
       </div>
 
@@ -956,13 +1112,7 @@
           <button class="quick-bet-btn" id="halfBetBtn">½ Kasa</button>
           <button class="quick-bet-btn all-in" id="allInBtn">All In</button>
         </div>
-        <div class="chips-row">
-          <button class="chip c10" data-val="10">10</button>
-          <button class="chip c25" data-val="25">25</button>
-          <button class="chip c50" data-val="50">50</button>
-          <button class="chip c100" data-val="100">100</button>
-          <button class="chip c500" data-val="500">500</button>
-        </div>
+        <div class="chips-row" id="chipsRow"></div>
         <div class="btn-row">
           <button class="btn btn-dark" id="clearBetBtn">Temizle</button>
           <button class="btn btn-gold" id="dealBtn">Dağıt</button>
@@ -996,6 +1146,14 @@
         <span class="chart-diff" id="chartDiff">$0</span>
       </div>
       <div class="chart-box" id="balanceChart"></div>
+
+      <div class="modal-sec-title" id="careerTitle">Masa Kariyeri · Klasik Masa</div>
+      <div class="stat-grid four">
+        <div class="stat-card"><div class="label-xs">En Yüksek</div><div class="stat-num gold" id="stMaxTable">M1</div></div>
+        <div class="stat-card"><div class="label-xs">Çıkış</div><div class="stat-num green" id="stTableUps">0</div></div>
+        <div class="stat-card"><div class="label-xs">İflas</div><div class="stat-num red" id="stBankruptcies">0</div></div>
+        <div class="stat-card"><div class="label-xs">Prestij</div><div class="stat-num gold" id="stTrophies">0</div></div>
+      </div>
 
       <div class="modal-sec-title">Genel Özet</div>
       <div class="stat-grid">
@@ -1054,13 +1212,21 @@
       <div class="setting-row">
         <div>
           <div class="setting-title">Oyun Hızı</div>
-          <div class="setting-sub">Normal hız önceki sürümün varsayılan temposudur.</div>
+          <div class="setting-sub">Normal hız varsayılan tempodur.</div>
         </div>
         <div class="seg-group" id="speedGroup">
           <button class="seg-btn" data-speed="slow">Yavaş</button>
           <button class="seg-btn" data-speed="normal">Normal</button>
           <button class="seg-btn" data-speed="fast">Hızlı</button>
         </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Masa Teması</div>
+          <div class="setting-sub">Otomatik seçiliyken aktif masanın çuha ve deste deseni kullanılır.</div>
+        </div>
+        <div class="seg-group" id="themeGroup"></div>
       </div>
 
       <div class="setting-row">
@@ -1096,14 +1262,82 @@
         { s: '♣', red: false }
       ];
       const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-      const STORAGE_KEY = 'bj_pwa_save_v3';
+      const STORAGE_KEY = 'bj_pwa_save_v4';
       const NUM_DECKS = 6;
       const TOTAL_CARDS = NUM_DECKS * 52;
       const RESHUFFLE_AT = 78;
       const MAX_SPLIT_HANDS = 4;
       const MAX_HISTORY = 120;
 
-      // Normal = mevcut aktif hız değerleri
+      // 5 Masalı İlerleme Sistemi
+      const TABLES = [
+        {
+          level: 1,
+          name: 'Klasik Masa',
+          themeLabel: 'Yeşil',
+          swatch: '#13684c',
+          themeColor: '#062118',
+          deckMark: '♠\uFE0E',
+          startBalance: 1000,
+          target: 2500,
+          min: 10,
+          max: 250,
+          chips: [10, 25, 50, 100, 250]
+        },
+        {
+          level: 2,
+          name: 'Şehir Salonu',
+          themeLabel: 'Lacivert',
+          swatch: '#1d4e78',
+          themeColor: '#081829',
+          deckMark: '♣\uFE0E',
+          startBalance: 2500,
+          target: 6000,
+          min: 25,
+          max: 500,
+          chips: [25, 50, 100, 250, 500]
+        },
+        {
+          level: 3,
+          name: 'Grand Masa',
+          themeLabel: 'Bordo',
+          swatch: '#7a212e',
+          themeColor: '#28080e',
+          deckMark: '♦\uFE0E',
+          startBalance: 6000,
+          target: 15000,
+          min: 100,
+          max: 2000,
+          chips: [100, 250, 500, 1000, 2000]
+        },
+        {
+          level: 4,
+          name: 'VIP Salon',
+          themeLabel: 'Mor',
+          swatch: '#4d2a6e',
+          themeColor: '#180b26',
+          deckMark: '♠\uFE0E',
+          startBalance: 15000,
+          target: 40000,
+          min: 250,
+          max: 5000,
+          chips: [250, 500, 1000, 2500, 5000]
+        },
+        {
+          level: 5,
+          name: 'High Roller',
+          themeLabel: 'Siyah',
+          swatch: '#2a2e33',
+          themeColor: '#0b0d0f',
+          deckMark: '★\uFE0E',
+          startBalance: 40000,
+          target: 100000,
+          min: 500,
+          max: 10000,
+          chips: [500, 1000, 2500, 5000, 10000]
+        }
+      ];
+
       const SPEEDS = {
         slow:   { deal: 720, splitDeal: 760, postBJ: 850, hitBust: 1050, hit21: 800, double: 950, dealer: 1150, shuffle: 900, flyMs: 660 },
         normal: { deal: 450, splitDeal: 480, postBJ: 550, hitBust: 700,  hit21: 550, double: 650, dealer: 750,  shuffle: 600, flyMs: 420 },
@@ -1111,7 +1345,6 @@
       };
 
       // Avrupa (No Hole Card), 6 Deste, S17, DAS, DOA, Teslim Yok
-      // Sütun sırası: 2, 3, 4, 5, 6, 7, 8, 9, 10, A
       const STRAT_HARD = {
         9:  ['H', 'D', 'D', 'D', 'D', 'H', 'H', 'H', 'H', 'H'],
         10: ['D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'H', 'H'],
@@ -1151,6 +1384,14 @@
       const createDefaultSave = () => ({
         balance: 1000,
         best: 1000,
+        tableLevel: 1,
+        maxTableUnlocked: 1,
+        tableUps: 0,
+        tableDowns: 0,
+        bankruptcies: 0,
+        trophies: 0,
+        prestigeNext: 100000,
+        themeOverride: 'auto',
         wins: 0,
         losses: 0,
         pushes: 0,
@@ -1169,37 +1410,46 @@
       let shoe = [];
       let state = 'BETTING';
       let currentBet = 0;
-      let lastBet = 25;
+      let lastBet = currentTable().min;
       let dealerCards = [];
       let playerHands = [];
       let activeHandIndex = 0;
       let audioCtx = null;
       let actionLock = false;
+      let pendingBankrupt = false;
+      let bankruptTimer = null;
       let toastTimer = null;
       let resetBalConfirmTimer = null;
       let resetAllConfirmTimer = null;
+      let renderedChipsLevel = -1;
 
       const el = (id) => document.getElementById(id);
       const balanceEl = el('balance');
+      const tableProgressTextEl = el('tableProgressText');
+      const tableProgressFillEl = el('tableProgressFill');
       const shoeDeckEl = el('shoeDeck');
       const shoeDepthEl = el('shoeDepth');
       const shoeCountEl = el('shoeCount');
+      const shoeMarkEl = el('shoeMark');
       const dealerScoreEl = el('dealerScore');
       const dealerCardsEl = el('dealerCards');
       const playerHandsEl = el('playerHands');
       const playerScoreEl = el('playerScore');
       const statusMsgEl = el('statusMsg');
       const betDisplayEl = el('betDisplay');
+      const tableLimitInfoEl = el('tableLimitInfo');
       const shoeInfoEl = el('shoeInfo');
       const betControls = el('betControls');
       const playControls = el('playControls');
       const resultControls = el('resultControls');
+      const chipsRowEl = el('chipsRow');
       const halfBetBtn = el('halfBetBtn');
       const allInBtn = el('allInBtn');
       const doubleBtn = el('doubleBtn');
       const splitBtn = el('splitBtn');
       const dealBtn = el('dealBtn');
       const clearBetBtn = el('clearBetBtn');
+      const newBetBtn = el('newBetBtn');
       const rebetBtn = el('rebetBtn');
       const coachBtn = el('coachBtn');
       const coachToast = el('coachToast');
@@ -1207,6 +1457,28 @@
       const settingsModal = el('settingsModal');
       const resetBalanceBtn = el('resetBalanceBtn');
       const resetAllBtn = el('resetAllBtn');
+
+      function currentTable() {
+        const idx = Math.max(0, Math.min(TABLES.length - 1, (save.tableLevel || 1) - 1));
+        return TABLES[idx];
+      }
+
+      function getActiveThemeLevel() {
+        if (save.themeOverride !== 'auto') {
+          const n = Number(save.themeOverride);
+          if (n >= 1 && n <= save.maxTableUnlocked) return n;
+        }
+        return save.tableLevel;
+      }
+
+      function applyTheme() {
+        const lvl = getActiveThemeLevel();
+        document.documentElement.setAttribute('data-theme', String(lvl));
+        const tbl = TABLES[lvl - 1] || TABLES[0];
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', tbl.themeColor);
+        if (shoeMarkEl) shoeMarkEl.textContent = tbl.deckMark;
+      }
 
       const speedCfg = () => SPEEDS[save.speed] || SPEEDS.normal;
 
@@ -1218,18 +1490,40 @@
         const def = createDefaultSave();
         try {
           const raw = localStorage.getItem(STORAGE_KEY)
+            || localStorage.getItem('bj_pwa_save_v3')
             || localStorage.getItem('bj_pwa_save_v2')
             || localStorage.getItem('bj_pwa_save_v1');
           if (!raw) return def;
           const p = JSON.parse(raw);
           const validSpeed = SPEEDS[p.speed] ? p.speed : 'normal';
+          const level = Math.max(1, Math.min(TABLES.length, Number(p.tableLevel) || 1));
+          const maxUnlocked = Math.max(level, Math.min(TABLES.length, Number(p.maxTableUnlocked) || level));
+          const balRaw = Number.isFinite(p.balance) ? Math.floor(p.balance) : 1000;
+          const tblStart = TABLES[level - 1];
+          const safeBal = balRaw < tblStart.min ? tblStart.startBalance : balRaw;
           const hist = Array.isArray(p.balanceHistory) && p.balanceHistory.length
             ? p.balanceHistory.map(Number).filter(Number.isFinite)
-            : [Number.isFinite(p.balance) ? Math.floor(p.balance) : 1000];
+            : [safeBal];
           const coachObj = p.coach || {};
+          const rawTheme = p.themeOverride;
+          const validTheme = rawTheme === 'auto' || (Number(rawTheme) >= 1 && Number(rawTheme) <= maxUnlocked)
+            ? rawTheme
+            : 'auto';
+          const trophies = Math.max(0, Number(p.trophies) || 0);
+          const prestigeNext = Math.max(100000, Number(p.prestigeNext) || (trophies + 1) * 100000);
           return {
             ...def,
             ...p,
+            balance: safeBal,
+            best: Math.max(Number(p.best) || 0, safeBal),
+            tableLevel: level,
+            maxTableUnlocked: maxUnlocked,
+            tableUps: Math.max(0, Number(p.tableUps) || 0),
+            tableDowns: Math.max(0, Number(p.tableDowns) || 0),
+            bankruptcies: Math.max(0, Number(p.bankruptcies) || 0),
+            trophies,
+            prestigeNext,
+            themeOverride: validTheme,
             speed: validSpeed,
             coachEnabled: Boolean(p.coachEnabled),
             moves: { ...def.moves, ...(p.moves || {}) },
@@ -1333,13 +1627,13 @@
         return { best: raw, handLabel, dLabel };
       }
 
-      function showCoachToast(ok, text) {
+      function showToast(tone, text, duration = 2200) {
         clearTimeout(toastTimer);
         coachToast.textContent = text;
-        coachToast.className = 'coach-toast show ' + (ok ? 'ok' : 'bad');
+        coachToast.className = 'coach-toast show ' + tone;
         toastTimer = setTimeout(() => {
           coachToast.classList.remove('show');
-        }, ok ? 1600 : 2800);
+        }, duration);
       }
 
       function evaluateCoach(chosenCode, hand) {
@@ -1348,7 +1642,7 @@
           const { best, handLabel, dLabel } = getRecommendedMove(hand, dealerCards[0]);
           if (chosenCode === best) {
             save.coach.correct++;
-            showCoachToast(true, `✓ Doğru: ${handLabel} vs ${dLabel} → ${MOVE_LABEL[best]}`);
+            showToast('ok', `✓ Doğru: ${handLabel} vs ${dLabel} → ${MOVE_LABEL[best]}`, 1600);
           } else {
             save.coach.wrong++;
             const key = `${handLabel}|${dLabel}|${chosenCode}|${best}`;
@@ -1361,7 +1655,7 @@
               };
             }
             save.coach.mistakes[key].count++;
-            showCoachToast(false, `✗ ${handLabel} vs ${dLabel}: ${MOVE_LABEL[chosenCode]} yerine ${MOVE_LABEL[best]}`);
+            showToast('bad', `✗ ${handLabel} vs ${dLabel}: ${MOVE_LABEL[chosenCode]} yerine ${MOVE_LABEL[best]}`, 2800);
           }
         } catch {}
       }
@@ -1388,6 +1682,12 @@
           osc.start();
           osc.stop(audioCtx.currentTime + duration);
         } catch {}
+      }
+
+      function playFanfare() {
+        beep(523, 0.12, 'triangle', 0.09);
+        setTimeout(() => beep(659, 0.12, 'triangle', 0.09), 110);
+        setTimeout(() => beep(784, 0.22, 'sine', 0.1), 220);
       }
 
       function playCardSound(pitch = 1) {
@@ -1429,6 +1729,14 @@
       }
 
       const fmt = (n) => '$' + Math.floor(n).toLocaleString('en-US');
+
+      function formatChipLabel(v) {
+        if (v >= 1000) {
+          const k = v / 1000;
+          return (Number.isInteger(k) ? k : k.toFixed(1)) + 'K';
+        }
+        return String(v);
+      }
 
       function esc(str) {
         return String(str).replace(/[&<>"']/g, (m) => (
@@ -1479,6 +1787,84 @@
         statusMsgEl.className = 'status-banner ' + cls;
       }
 
+      function clearPendingBankrupt() {
+        clearTimeout(bankruptTimer);
+        bankruptTimer = null;
+        pendingBankrupt = false;
+      }
+
+      function evaluateProgress() {
+        const tbl = currentTable();
+
+        // İflas: bakiyenin aktif masanın min bahsinin altına düşmesi
+        if (save.balance < tbl.min) {
+          clearPendingBankrupt();
+          pendingBankrupt = true;
+          const dropDelay = Math.min(1250, speedCfg().dealer + 400);
+          const nextLvl = save.tableLevel > 1 ? save.tableLevel - 1 : 1;
+          const nextTbl = TABLES[nextLvl - 1];
+          const toastTxt = save.tableLevel > 1
+            ? `İflas! Masa ${nextLvl} (${fmt(nextTbl.startBalance)}) açılıyor`
+            : `İflas! $1,000 ile yeniden başlanıyor`;
+          showToast('bad', toastTxt, 2600);
+          bankruptTimer = setTimeout(() => {
+            bankruptTimer = null;
+            pendingBankrupt = false;
+            save.bankruptcies++;
+            if (save.tableLevel > 1) {
+              save.tableLevel--;
+              save.tableDowns++;
+            }
+            const t = currentTable();
+            save.balance = t.startBalance;
+            currentBet = 0;
+            lastBet = Math.min(Math.max(lastBet, t.min), t.max);
+            pushBalanceHistory();
+            applyTheme();
+            persist();
+            beep(180, 0.25, 'sawtooth', 0.07);
+            const msg = save.tableLevel === 1 && tbl.level === 1
+              ? 'İflas! $1,000 ile yeniden Masa 1'
+              : `İflas! Masa ${t.level}: ${t.name} (${fmt(t.startBalance)})`;
+            setStatus(msg, 'lose');
+            render();
+          }, dropDelay);
+          return save.tableLevel > 1 ? `İflas · Masa ${nextLvl}'e düşüş` : 'İflas!';
+        }
+
+        // Masa yükselme (Masa 1 → 4)
+        let promoted = false;
+        while (save.tableLevel < TABLES.length && save.balance >= currentTable().target) {
+          save.tableLevel++;
+          save.tableUps++;
+          if (save.tableLevel > save.maxTableUnlocked) {
+            save.maxTableUnlocked = save.tableLevel;
+          }
+          promoted = true;
+        }
+        if (promoted) {
+          const nt = currentTable();
+          lastBet = Math.min(Math.max(lastBet, nt.min), nt.max);
+          applyTheme();
+          playFanfare();
+          showToast('gold', `🎉 Masa ${nt.level}: ${nt.name} açıldı! (${fmt(nt.min)}–${fmt(nt.max)})`, 3400);
+          return `Masa ${nt.level}: ${nt.name}!`;
+        }
+
+        // Masa 5 prestij kupaları ($100,000 ve katları)
+        if (save.tableLevel === TABLES.length && save.balance >= save.prestigeNext) {
+          while (save.balance >= save.prestigeNext) {
+            save.trophies++;
+            save.prestigeNext += 100000;
+          }
+          playFanfare();
+          showToast('gold', `🏆 Prestij Kupası #${save.trophies}! Sonraki hedef ${fmt(save.prestigeNext)}`, 3400);
+          return `Kupa #${save.trophies}!`;
+        }
+
+        return '';
+      }
+
       function createCardEl(card) {
         const div = document.createElement('div');
         div.className = 'card' + (card.red ? ' red' : '');
@@ -1522,6 +1908,55 @@
         }
       }
 
+      function renderChips(tbl) {
+        if (renderedChipsLevel === tbl.level) return;
+        renderedChipsLevel = tbl.level;
+        chipsRowEl.innerHTML = tbl.chips.map((v) => {
+          const label = formatChipLabel(v);
+          const wide = label.length >= 4 ? ' wide' : '';
+          return `<button class="chip v${v}${wide}" data-val="${v}">${label}</button>`;
+        }).join('');
+        chipsRowEl.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state !== 'BETTING' || pendingBankrupt) return;
+            const v = Number(btn.dataset.val);
+            const t = currentTable();
+            const cap = Math.min(Math.floor(save.balance), t.max);
+            if (currentBet + v <= cap) {
+              currentBet += v;
+              haptic(8);
+              beep(720, 0.03, 'sine', 0.05);
+              render();
+            }
+          });
+        });
+      }
+
+      function renderThemeSelector() {
+        const group = el('themeGroup');
+        let html = `<button class="seg-btn${save.themeOverride === 'auto' ? ' active' : ''}" data-theme-val="auto">Oto</button>`;
+        TABLES.forEach((t) => {
+          const unlocked = t.level <= save.maxTableUnlocked;
+          const active = String(save.themeOverride) === String(t.level);
+          html += `<button class="seg-btn${active ? ' active' : ''}" data-theme-val="${t.level}"${unlocked ? '' : ' disabled'}>`
+            + `<span class="swatch" style="background:${t.swatch}"></span>`
+            + `${unlocked ? t.themeLabel : '🔒'}`
+            + `</button>`;
+        });
+        group.innerHTML = html;
+        group.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.themeVal;
+            if (val !== 'auto' && Number(val) > save.maxTableUnlocked) return;
+            save.themeOverride = val;
+            applyTheme();
+            persist();
+            haptic(8);
+            renderControlsUI();
+          });
+        });
+      }
+
       function renderControlsUI() {
         coachBtn.classList.toggle('coach-on', save.coachEnabled);
         coachBtn.textContent = save.coachEnabled ? 'Koç ✓' : 'Koç';
@@ -1537,6 +1972,8 @@
         document.querySelectorAll('#speedGroup .seg-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.speed === save.speed);
         });
+
+        renderThemeSelector();
       }
 
       function renderShoeVisual() {
@@ -1546,11 +1983,26 @@
         shoeCountEl.classList.toggle('low', shoe.length <= RESHUFFLE_AT + 24);
       }
 
+      function renderProgressHeader(tbl) {
+        const target = tbl.level === TABLES.length ? save.prestigeNext : tbl.target;
+        const pct = Math.max(0, Math.min(100, (save.balance / target) * 100));
+        tableProgressFillEl.style.width = pct.toFixed(1) + '%';
+        if (tbl.level === TABLES.length && save.trophies > 0) {
+          tableProgressTextEl.textContent = `Masa 5 · 🏆${save.trophies} · ${fmt(target)}`;
+        } else {
+          tableProgressTextEl.textContent = `Masa ${tbl.level} · Hedef ${fmt(target)}`;
+        }
+      }
+
       function render() {
+        const tbl = currentTable();
         balanceEl.textContent = fmt(save.balance);
+        tableLimitInfoEl.textContent = `${tbl.name} · Min ${fmt(tbl.min)} · Max ${fmt(tbl.max)}`;
         shoeInfoEl.textContent = `Avrupa · ${NUM_DECKS} Deste · ${shoe.length} Kart`;
+        renderProgressHeader(tbl);
         renderControlsUI();
         renderShoeVisual();
+        renderChips(tbl);
 
         const totalBet = playerHands.length
           ? playerHands.reduce((a, h) => a + h.bet, 0)
@@ -1638,15 +2090,24 @@
         resultControls.classList.toggle('hidden', state !== 'RESULT');
 
         if (state === 'BETTING') {
-          const maxBet = Math.floor(save.balance);
-          const halfBet = Math.floor(save.balance / 2);
-          document.querySelectorAll('.chip').forEach(btn => {
+          const balFloor = Math.floor(save.balance);
+          const cap = Math.min(balFloor, tbl.max);
+          const isMaxMode = balFloor > tbl.max;
+          const targetHalf = cap >= tbl.min ? Math.max(tbl.min, Math.min(cap, Math.floor(save.balance / 2))) : 0;
+
+          chipsRowEl.querySelectorAll('.chip').forEach(btn => {
             const v = Number(btn.dataset.val);
-            btn.disabled = currentBet + v > save.balance;
+            btn.disabled = currentBet + v > cap;
           });
-          halfBetBtn.disabled = halfBet <= 0 || currentBet === halfBet;
-          allInBtn.disabled = maxBet <= 0 || currentBet === maxBet;
-          dealBtn.disabled = currentBet <= 0 || currentBet > save.balance;
+
+          halfBetBtn.disabled = targetHalf <= 0 || currentBet === targetHalf;
+          allInBtn.textContent = isMaxMode ? 'Max' : 'All In';
+          allInBtn.classList.toggle('max-mode', isMaxMode);
+          allInBtn.classList.toggle('all-in', !isMaxMode);
+          allInBtn.disabled = cap < tbl.min || currentBet === cap;
+
+          dealBtn.disabled = currentBet < tbl.min || currentBet > cap;
+          dealBtn.textContent = currentBet > 0 && currentBet < tbl.min ? `Min ${fmt(tbl.min)}` : 'Dağıt';
           clearBetBtn.disabled = currentBet <= 0;
         }
 
@@ -1658,15 +2119,23 @@
         }
 
         if (state === 'RESULT') {
-          rebetBtn.disabled = lastBet <= 0 || save.balance < lastBet;
+          const balFloor = Math.floor(save.balance);
+          const cap = Math.min(balFloor, tbl.max);
+          const clampedRebet = Math.min(Math.max(lastBet, tbl.min), cap);
+          const canRebet = !pendingBankrupt && cap >= tbl.min && clampedRebet >= tbl.min;
+          newBetBtn.disabled = pendingBankrupt;
+          rebetBtn.disabled = !canRebet;
+          rebetBtn.textContent = (!canRebet || clampedRebet === lastBet) ? 'Aynı Bahis' : `Tekrar (${fmt(clampedRebet)})`;
         }
       }
 
       const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
       async function startRound(bet) {
-        if (actionLock || (state !== 'BETTING' && state !== 'RESULT')) return;
-        if (bet <= 0 || bet > save.balance) return;
+        if (actionLock || pendingBankrupt || (state !== 'BETTING' && state !== 'RESULT')) return;
+        const tbl = currentTable();
+        const cap = Math.min(Math.floor(save.balance), tbl.max);
+        if (bet < tbl.min || bet > cap) return;
         actionLock = true;
         try {
           haptic(15);
@@ -1703,10 +2172,10 @@
               pushBalanceHistory();
               state = 'RESULT';
               beep(880, 0.16, 'sine', 0.1);
-              setStatus(`Blackjack! +${fmt(bet * 1.5)}`, 'win');
+              const note = evaluateProgress();
               persist();
+              setStatus(`Blackjack! +${fmt(bet * 1.5)}${note ? ' · ' + note : ''}`, 'win');
               render();
-              checkBroke();
               return;
             } else {
               setStatus('Blackjack! Krupiye kontrol ediliyor...');
@@ -1962,7 +2431,6 @@
 
         save.balance += totalReturn;
         pushBalanceHistory();
-        persist();
         state = 'RESULT';
 
         const net = totalReturn - totalBet;
@@ -1975,35 +2443,30 @@
           summary = 'Krupiye Blackjack · ';
         }
 
+        let baseMsg = '';
+        let baseCls = '';
         if (net > 0) {
           beep(780, 0.14, 'sine', 0.09);
-          setStatus(`${summary}${pNaturalBJ ? 'Blackjack!' : 'Kazandın!'} +${fmt(net)}`, 'win');
+          baseMsg = `${summary}${pNaturalBJ ? 'Blackjack!' : 'Kazandın!'} +${fmt(net)}`;
+          baseCls = 'win';
         } else if (net === 0) {
-          setStatus(`${summary}Berabere (${fmt(totalReturn)} iade)`, 'push');
+          baseMsg = `${summary}Berabere (${fmt(totalReturn)} iade)`;
+          baseCls = 'push';
         } else {
           beep(220, 0.15, 'sawtooth', 0.06);
-          setStatus(`${summary}Kaybettin (${fmt(Math.abs(net))})`, 'lose');
+          baseMsg = `${summary}Kaybettin (${fmt(Math.abs(net))})`;
+          baseCls = 'lose';
         }
 
+        const progNote = evaluateProgress();
+        persist();
+        setStatus(progNote ? `${baseMsg} · ${progNote}` : baseMsg, baseCls);
         render();
-        checkBroke();
-      }
-
-      function checkBroke() {
-        if (save.balance < 10) {
-          setTimeout(() => {
-            if (save.balance >= 10) return;
-            save.balance = 1000;
-            pushBalanceHistory();
-            persist();
-            setStatus('Bakiye bitti, $1,000 tanımlandı!', 'push');
-            render();
-          }, 900);
-        }
       }
 
       function renderBalanceChart() {
         const box = el('balanceChart');
+        const tbl = currentTable();
         const vals = save.balanceHistory.length ? save.balanceHistory : [save.balance];
         const rounds = Math.max(0, vals.length - 1);
         el('chartTitle').textContent = rounds > 0 ? `Bakiye Değişimi (Son ${rounds} El)` : 'Bakiye Değişimi';
@@ -2015,7 +2478,7 @@
         diffEl.textContent = (diff > 0 ? '+' : diff < 0 ? '-' : '') + fmt(Math.abs(diff));
         diffEl.className = 'chart-diff ' + (diff > 0 ? 'pos' : diff < 0 ? 'neg' : '');
 
-        const W = 320, H = 112, padL = 48, padR = 10, padT = 12, padB = 14;
+        const W = 320, H = 112, padL = 52, padR = 10, padT = 12, padB = 14;
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
 
@@ -2041,24 +2504,34 @@
 
         const stroke = diff >= 0 ? '#7ef2a6' : '#ff8f95';
         const fill = diff >= 0 ? 'rgba(126, 242, 166, 0.16)' : 'rgba(255, 143, 149, 0.16)';
-        const baseY = yOf(1000);
-        const showBase = 1000 >= minV && 1000 <= maxV;
+        const baseRef = tbl.startBalance;
+        const goalRef = tbl.level === TABLES.length ? save.prestigeNext : tbl.target;
+        const showBase = baseRef >= minV && baseRef <= maxV;
+        const showGoal = goalRef >= minV && goalRef <= maxV;
         const last = pts[pts.length - 1];
 
         box.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-            ${showBase ? `<line x1="${padL}" y1="${baseY.toFixed(1)}" x2="${W - padR}" y2="${baseY.toFixed(1)}" stroke="rgba(242,220,133,0.45)" stroke-width="1" stroke-dasharray="4 3" />` : ''}
+            ${showBase ? `<line x1="${padL}" y1="${yOf(baseRef).toFixed(1)}" x2="${W - padR}" y2="${yOf(baseRef).toFixed(1)}" stroke="rgba(242,220,133,0.45)" stroke-width="1" stroke-dasharray="4 3" />` : ''}
+            ${showGoal ? `<line x1="${padL}" y1="${yOf(goalRef).toFixed(1)}" x2="${W - padR}" y2="${yOf(goalRef).toFixed(1)}" stroke="rgba(126,242,166,0.40)" stroke-width="1" stroke-dasharray="3 3" />` : ''}
             ${areaD ? `<path d="${areaD}" fill="${fill}" />` : ''}
             ${vals.length > 1 ? `<path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />` : ''}
             <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.6" fill="${stroke}" />
-            <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#b2cbc1">${fmt(maxV)}</text>
-            <text x="${padL - 6}" y="${padT + plotH + 2}" text-anchor="end" font-size="10" fill="#b2cbc1">${fmt(minV)}</text>
+            <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="9.5" fill="#b2cbc1">${fmt(maxV)}</text>
+            <text x="${padL - 6}" y="${padT + plotH + 2}" text-anchor="end" font-size="9.5" fill="#b2cbc1">${fmt(minV)}</text>
           </svg>
         `;
       }
 
       function renderStats() {
+        const tbl = currentTable();
         renderBalanceChart();
+
+        el('careerTitle').textContent = `Masa Kariyeri · Masa ${tbl.level} (${tbl.name})`;
+        el('stMaxTable').textContent = `Masa ${save.maxTableUnlocked}`;
+        el('stTableUps').textContent = save.tableUps;
+        el('stBankruptcies').textContent = save.bankruptcies;
+        el('stTrophies').textContent = save.trophies > 0 ? `🏆 ${save.trophies}` : '0';
 
         el('stWin').textContent = save.wins;
         el('stLoss').textContent = save.losses;
@@ -2130,36 +2603,27 @@
         persist();
         haptic(8);
         renderControlsUI();
-        showCoachToast(save.coachEnabled, save.coachEnabled ? 'Strateji Koçu açıldı' : 'Strateji Koçu kapatıldı');
+        showToast(save.coachEnabled ? 'ok' : 'bad', save.coachEnabled ? 'Strateji Koçu açıldı' : 'Strateji Koçu kapatıldı', 1600);
       }
 
       // Events
-      document.querySelectorAll('.chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (state !== 'BETTING') return;
-          const v = Number(btn.dataset.val);
-          if (currentBet + v <= save.balance) {
-            currentBet += v;
-            haptic(8);
-            beep(720, 0.03, 'sine', 0.05);
-            render();
-          }
-        });
-      });
-
       halfBetBtn.addEventListener('click', () => {
-        const half = Math.floor(save.balance / 2);
-        if (state !== 'BETTING' || half <= 0) return;
-        currentBet = half;
+        if (state !== 'BETTING' || pendingBankrupt) return;
+        const tbl = currentTable();
+        const cap = Math.min(Math.floor(save.balance), tbl.max);
+        if (cap < tbl.min) return;
+        currentBet = Math.max(tbl.min, Math.min(cap, Math.floor(save.balance / 2)));
         haptic(10);
         beep(700, 0.035, 'sine', 0.05);
         render();
       });
 
       allInBtn.addEventListener('click', () => {
-        const maxBet = Math.floor(save.balance);
-        if (state !== 'BETTING' || maxBet <= 0) return;
-        currentBet = maxBet;
+        if (state !== 'BETTING' || pendingBankrupt) return;
+        const tbl = currentTable();
+        const cap = Math.min(Math.floor(save.balance), tbl.max);
+        if (cap < tbl.min) return;
+        currentBet = cap;
         haptic(14);
         beep(760, 0.04, 'sine', 0.06);
         render();
@@ -2178,9 +2642,16 @@
       doubleBtn.addEventListener('click', doubleDown);
       splitBtn.addEventListener('click', splitHand);
 
-      rebetBtn.addEventListener('click', () => startRound(lastBet));
-      el('newBetBtn').addEventListener('click', () => {
-        if (actionLock) return;
+      rebetBtn.addEventListener('click', () => {
+        if (pendingBankrupt) return;
+        const tbl = currentTable();
+        const cap = Math.min(Math.floor(save.balance), tbl.max);
+        const bet = Math.min(Math.max(lastBet, tbl.min), cap);
+        startRound(bet);
+      });
+
+      newBetBtn.addEventListener('click', () => {
+        if (actionLock || pendingBankrupt) return;
         state = 'BETTING';
         currentBet = 0;
         playerHands = [];
@@ -2241,14 +2712,21 @@
           }, 3500);
           return;
         }
+        clearPendingBankrupt();
+        save.tableLevel = 1;
         save.balance = 1000;
         save.balanceHistory = [1000];
-        persist();
+        if (save.themeOverride !== 'auto' && Number(save.themeOverride) > save.maxTableUnlocked) {
+          save.themeOverride = 'auto';
+        }
         currentBet = 0;
+        lastBet = TABLES[0].min;
         state = 'BETTING';
         playerHands = [];
         dealerCards = [];
-        setStatus('Bakiye $1,000 olarak sıfırlandı');
+        applyTheme();
+        persist();
+        setStatus('Aktif koşu Masa 1 ($1,000) olarak sıfırlandı');
         clearResetConfirmations();
         statsModal.classList.add('hidden');
         render();
@@ -2265,13 +2743,16 @@
           }, 3500);
           return;
         }
+        clearPendingBankrupt();
         const { sound, speed, coachEnabled } = save;
         save = { ...createDefaultSave(), sound, speed, coachEnabled };
-        persist();
         currentBet = 0;
+        lastBet = TABLES[0].min;
         state = 'BETTING';
         playerHands = [];
         dealerCards = [];
+        applyTheme();
+        persist();
         setStatus('Tüm veriler sıfırlandı');
         clearResetConfirmations();
         statsModal.classList.add('hidden');
@@ -2291,6 +2772,7 @@
         offlineStatus.textContent = 'Çevrimdışı mod için GitHub Pages üzerinden aç';
       }
 
+      applyTheme();
       applySpeedCSS();
       buildShoe(false);
       render();
