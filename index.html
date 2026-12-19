@@ -25,7 +25,7 @@
       --glass-border: rgba(212, 175, 55, 0.30);
       --card-w: clamp(72px, 20vw, 88px);
       --card-h: clamp(104px, 29vw, 128px);
-      --card-anim: 0.52s;
+      --card-anim: 0.42s;
     }
 
     * {
@@ -56,7 +56,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px);
-      gap: 10px;
+      gap: 8px;
     }
 
     /* Üst Bar */
@@ -125,7 +125,7 @@
       color: #c8f9d8;
     }
 
-    /* Koç Bildirim Bandı (layout kaydırmaz) */
+    /* Koç Bildirim Bandı */
     .coach-toast {
       position: fixed;
       top: calc(env(safe-area-inset-top) + 68px);
@@ -174,11 +174,110 @@
       position: relative;
     }
 
+    /* Sağ Üst Deste (Shoe) */
+    .shoe-area {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .shoe-deck {
+      width: 44px;
+      height: 60px;
+      position: relative;
+      transform-origin: center center;
+    }
+
+    .shoe-depth {
+      position: absolute;
+      left: 1px;
+      right: -1px;
+      bottom: 0;
+      height: 12px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        180deg,
+        #f2efe8 0px,
+        #f2efe8 1.5px,
+        #c8c1b0 1.5px,
+        #c8c1b0 3px
+      );
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.48);
+      transition: height 0.25s ease;
+    }
+
+    .shoe-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 54px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(45deg, rgba(242, 220, 133, 0.16) 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(-45deg, rgba(242, 220, 133, 0.16) 0 4px, transparent 4px 8px),
+        linear-gradient(155deg, #91242d 0%, #5f141b 100%);
+      border: 2px solid #f5f1e6;
+      box-shadow: inset 0 0 0 1.5px rgba(242, 220, 133, 0.72), 0 3px 6px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .shoe-deck.dealing .shoe-top {
+      animation: deckKick 0.22s ease;
+    }
+
+    .shoe-deck.shuffling {
+      animation: deckShuffle 0.45s ease-in-out;
+    }
+
+    @keyframes deckKick {
+      0% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(-4px, 3px) scale(0.96); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes deckShuffle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: translateX(-4px) rotate(-6deg); }
+      50% { transform: translateX(4px) rotate(6deg); }
+      75% { transform: translateX(-2px) rotate(-3deg); }
+    }
+
+    .shoe-count {
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+      background: rgba(0, 0, 0, 0.46);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.3;
+    }
+
+    .shoe-count.low {
+      color: #ffb0b5;
+      border-color: rgba(239, 91, 99, 0.55);
+    }
+
     .zone {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
     }
 
     .zone-header {
@@ -211,28 +310,47 @@
     .score-badge.bust { border-color: #ef5b63; color: #ff9ea3; }
     .score-badge.bj { border-color: var(--gold-light); background: rgba(212, 175, 55, 0.25); }
 
+    /* Çoklu Split El Düzeni */
     .hands-wrapper {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      align-items: stretch;
+      gap: 10px;
       width: 100%;
+    }
+
+    .hands-wrapper.multi-2 {
+      gap: 8px;
+    }
+
+    .hands-wrapper.multi-3,
+    .hands-wrapper.multi-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .hand-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      border-radius: 14px;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 6px;
+      border-radius: 13px;
       border: 2px solid transparent;
       transition: border-color 0.2s, background 0.2s;
+      min-width: 0;
     }
 
     .hand-box.active {
       border-color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.10);
+      background: rgba(212, 175, 55, 0.11);
     }
+
+    .hand-box.res-win { border-color: rgba(126, 242, 166, 0.55); background: rgba(31, 143, 94, 0.14); }
+    .hand-box.res-lose { border-color: rgba(255, 148, 154, 0.45); background: rgba(194, 62, 62, 0.14); }
+    .hand-box.res-push { border-color: rgba(226, 232, 240, 0.35); background: rgba(255, 255, 255, 0.06); }
 
     .cards {
       display: flex;
@@ -240,6 +358,8 @@
       justify-content: center;
       min-height: var(--card-h);
       padding-left: 24px;
+      position: relative;
+      z-index: 2;
     }
 
     .card {
@@ -257,7 +377,61 @@
       padding: 6px 7px;
       font-weight: 800;
       border: 1px solid #dcdcdc;
-      animation: dealIn var(--card-anim) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform;
+    }
+
+    .cards.compact {
+      padding-left: 34px;
+    }
+
+    .cards.compact .card {
+      margin-left: -36px;
+    }
+
+    .hands-wrapper.multi-2 .cards {
+      min-height: clamp(82px, 22vw, 102px);
+      padding-left: 24px;
+    }
+
+    .hands-wrapper.multi-2 .card {
+      width: clamp(56px, 15.5vw, 70px);
+      height: clamp(82px, 22vw, 102px);
+      margin-left: -26px;
+      padding: 5px;
+      border-radius: 9px;
+    }
+
+    .hands-wrapper.multi-2 .card-corner {
+      font-size: clamp(13px, 3.3vw, 15px);
+    }
+
+    .hands-wrapper.multi-2 .card-suit-mid {
+      font-size: clamp(22px, 6vw, 28px);
+    }
+
+    .hands-wrapper.multi-3 .cards,
+    .hands-wrapper.multi-4 .cards {
+      min-height: clamp(68px, 18.5vw, 84px);
+      padding-left: 22px;
+    }
+
+    .hands-wrapper.multi-3 .card,
+    .hands-wrapper.multi-4 .card {
+      width: clamp(46px, 13vw, 58px);
+      height: clamp(68px, 18.5vw, 84px);
+      margin-left: -24px;
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .hands-wrapper.multi-3 .card-corner,
+    .hands-wrapper.multi-4 .card-corner {
+      font-size: 11px;
+    }
+
+    .hands-wrapper.multi-3 .card-suit-mid,
+    .hands-wrapper.multi-4 .card-suit-mid {
+      font-size: 18px;
     }
 
     .card.red { color: var(--red); }
@@ -285,26 +459,23 @@
       opacity: 0.92;
     }
 
-    @keyframes dealIn {
-      from { opacity: 0; transform: translateY(-24px) scale(0.9) rotate(-3deg); }
-      to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
-    }
-
     /* Orta Bilgi Alanı */
     .center-info {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
     .status-banner {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--gold-light);
-      min-height: 24px;
+      min-height: 22px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
       padding: 0 8px;
     }
@@ -317,20 +488,34 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 16px;
+      padding: 5px 15px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.36);
       border: 1.5px dashed rgba(212, 175, 55, 0.55);
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
     .hand-meta {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--gold-light);
       font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.15;
     }
+
+    .hand-res-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .hand-res-tag.win { background: rgba(126, 242, 166, 0.2); color: #7ef2a6; }
+    .hand-res-tag.lose { background: rgba(255, 148, 154, 0.2); color: #ff949a; }
+    .hand-res-tag.push { background: rgba(226, 232, 240, 0.16); color: #e2e8f0; }
 
     .shoe-note {
       font-size: 11px;
@@ -342,14 +527,45 @@
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: 22px;
-      padding: 12px;
+      padding: 11px 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       flex-shrink: 0;
     }
+
+    .quick-bet-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .quick-bet-btn {
+      border: 1px solid rgba(242, 220, 133, 0.45);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s, opacity 0.15s;
+      min-width: 68px;
+    }
+
+    .quick-bet-btn.all-in {
+      background: linear-gradient(180deg, #d84b53, #a82830);
+      border-color: rgba(255, 180, 184, 0.55);
+      color: #fff;
+    }
+
+    .quick-bet-btn:active { transform: scale(0.94); }
+    .quick-bet-btn:disabled { opacity: 0.30; cursor: not-allowed; }
 
     .chips-row {
       display: grid;
@@ -391,7 +607,7 @@
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 16px 10px;
+      padding: 15px 10px;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
@@ -663,6 +879,23 @@
       text-align: center;
       margin-top: 6px;
     }
+
+    @media (max-height: 700px) {
+      :root {
+        --card-w: clamp(62px, 18vw, 76px);
+        --card-h: clamp(90px, 26vw, 110px);
+      }
+      .btn { padding: 12px 8px; }
+      .hands-wrapper.multi-3 .card,
+      .hands-wrapper.multi-4 .card {
+        width: 44px;
+        height: 62px;
+      }
+      .hands-wrapper.multi-3 .cards,
+      .hands-wrapper.multi-4 .cards {
+        min-height: 62px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -682,6 +915,15 @@
     </header>
 
     <main class="table">
+      <!-- Sağ Üst Deste -->
+      <div class="shoe-area" aria-hidden="true">
+        <div class="shoe-deck" id="shoeDeck">
+          <div class="shoe-depth" id="shoeDepth"></div>
+          <div class="shoe-top">♠</div>
+        </div>
+        <div class="shoe-count" id="shoeCount">312</div>
+      </div>
+
       <section class="zone">
         <div class="zone-header">
           <span class="zone-title">Krupiye</span>
@@ -710,6 +952,10 @@
 
     <footer class="controls">
       <div id="betControls">
+        <div class="quick-bet-row">
+          <button class="quick-bet-btn" id="halfBetBtn">½ Kasa</button>
+          <button class="quick-bet-btn all-in" id="allInBtn">All In</button>
+        </div>
         <div class="chips-row">
           <button class="chip c10" data-val="10">10</button>
           <button class="chip c25" data-val="25">25</button>
@@ -821,7 +1067,7 @@
         <div class="setting-inline">
           <div>
             <div class="setting-title">Temel Strateji Koçu</div>
-            <div class="setting-sub">ENHC · 6 Deste · S17 · DAS · Teslim Yok</div>
+            <div class="setting-sub">ENHC · 6 Deste · S17 · DAS · 4 El Split</div>
           </div>
           <button class="toggle-pill" id="coachToggleBtn">Kapalı</button>
         </div>
@@ -852,14 +1098,16 @@
       const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
       const STORAGE_KEY = 'bj_pwa_save_v3';
       const NUM_DECKS = 6;
+      const TOTAL_CARDS = NUM_DECKS * 52;
       const RESHUFFLE_AT = 78;
+      const MAX_SPLIT_HANDS = 4;
       const MAX_HISTORY = 120;
 
       // Normal = mevcut aktif hız değerleri
       const SPEEDS = {
-        slow:   { deal: 720, splitDeal: 760, postBJ: 850, hitBust: 1050, hit21: 800, double: 950, dealer: 1150, shuffle: 900, cardAnim: '0.72s' },
-        normal: { deal: 450, splitDeal: 480, postBJ: 550, hitBust: 700,  hit21: 550, double: 650, dealer: 750,  shuffle: 600, cardAnim: '0.52s' },
-        fast:   { deal: 180, splitDeal: 190, postBJ: 240, hitBust: 320,  hit21: 220, double: 280, dealer: 280,  shuffle: 280, cardAnim: '0.26s' }
+        slow:   { deal: 720, splitDeal: 760, postBJ: 850, hitBust: 1050, hit21: 800, double: 950, dealer: 1150, shuffle: 900, flyMs: 660 },
+        normal: { deal: 450, splitDeal: 480, postBJ: 550, hitBust: 700,  hit21: 550, double: 650, dealer: 750,  shuffle: 600, flyMs: 420 },
+        fast:   { deal: 180, splitDeal: 190, postBJ: 240, hitBust: 320,  hit21: 220, double: 280, dealer: 280,  shuffle: 280, flyMs: 170 }
       };
 
       // Avrupa (No Hole Card), 6 Deste, S17, DAS, DOA, Teslim Yok
@@ -876,13 +1124,13 @@
       };
 
       const STRAT_SOFT = {
-        13: ['H',  'H',  'H',  'D',  'D',  'H', 'H', 'H', 'H', 'H'], // A,2
-        14: ['H',  'H',  'H',  'D',  'D',  'H', 'H', 'H', 'H', 'H'], // A,3
-        15: ['H',  'H',  'D',  'D',  'D',  'H', 'H', 'H', 'H', 'H'], // A,4
-        16: ['H',  'H',  'D',  'D',  'D',  'H', 'H', 'H', 'H', 'H'], // A,5
-        17: ['H',  'D',  'D',  'D',  'D',  'H', 'H', 'H', 'H', 'H'], // A,6
-        18: ['S',  'Ds', 'Ds', 'Ds', 'Ds', 'S', 'S', 'H', 'H', 'H'], // A,7
-        19: ['S',  'S',  'S',  'S',  'S',  'S', 'S', 'S', 'S', 'S']  // A,8
+        13: ['H',  'H',  'H',  'D',  'D',  'H', 'H', 'H', 'H', 'H'],
+        14: ['H',  'H',  'H',  'D',  'D',  'H', 'H', 'H', 'H', 'H'],
+        15: ['H',  'H',  'D',  'D',  'D',  'H', 'H', 'H', 'H', 'H'],
+        16: ['H',  'H',  'D',  'D',  'D',  'H', 'H', 'H', 'H', 'H'],
+        17: ['H',  'D',  'D',  'D',  'D',  'H', 'H', 'H', 'H', 'H'],
+        18: ['S',  'Ds', 'Ds', 'Ds', 'Ds', 'S', 'S', 'H', 'H', 'H'],
+        19: ['S',  'S',  'S',  'S',  'S',  'S', 'S', 'S', 'S', 'S']
       };
 
       const STRAT_PAIR = {
@@ -933,6 +1181,9 @@
 
       const el = (id) => document.getElementById(id);
       const balanceEl = el('balance');
+      const shoeDeckEl = el('shoeDeck');
+      const shoeDepthEl = el('shoeDepth');
+      const shoeCountEl = el('shoeCount');
       const dealerScoreEl = el('dealerScore');
       const dealerCardsEl = el('dealerCards');
       const playerHandsEl = el('playerHands');
@@ -943,6 +1194,8 @@
       const betControls = el('betControls');
       const playControls = el('playControls');
       const resultControls = el('resultControls');
+      const halfBetBtn = el('halfBetBtn');
+      const allInBtn = el('allInBtn');
       const doubleBtn = el('doubleBtn');
       const splitBtn = el('splitBtn');
       const dealBtn = el('dealBtn');
@@ -955,12 +1208,11 @@
       const resetBalanceBtn = el('resetBalanceBtn');
       const resetAllBtn = el('resetAllBtn');
 
-      function applySpeedCSS() {
-        const cfg = SPEEDS[save.speed] || SPEEDS.normal;
-        document.documentElement.style.setProperty('--card-anim', cfg.cardAnim);
-      }
-
       const speedCfg = () => SPEEDS[save.speed] || SPEEDS.normal;
+
+      function applySpeedCSS() {
+        document.documentElement.style.setProperty('--card-anim', (speedCfg().flyMs / 1000) + 's');
+      }
 
       function loadSave() {
         const def = createDefaultSave();
@@ -1036,31 +1288,42 @@
         return { total: sum, isSoft: aces > 0 };
       }
 
+      function canSplitHand(hand) {
+        return Boolean(
+          hand &&
+          playerHands.length < MAX_SPLIT_HANDS &&
+          hand.cards.length === 2 &&
+          !hand.splitAces &&
+          hand.cards[0].value === hand.cards[1].value &&
+          save.balance >= hand.bet
+        );
+      }
+
       function getRecommendedMove(hand, dealerCard) {
-        const dIdx = dealerCard.value - 2; // 2->0 ... 10->8, A(11)->9
+        const dIdx = Math.max(0, Math.min(9, dealerCard.value - 2));
         const dLabel = dealerCard.rank === 'A' ? 'A' : (dealerCard.value === 10 ? '10' : dealerCard.rank);
         const { total, isSoft } = getHandInfo(hand.cards);
-        const canDouble = hand.cards.length === 2 && save.balance >= hand.bet;
-        const canSplit = playerHands.length === 1 && hand.cards.length === 2 &&
-          hand.cards[0].rank === hand.cards[1].rank && save.balance >= hand.bet;
+        const canDouble = hand.cards.length === 2 && !hand.splitAces && save.balance >= hand.bet;
+        const canSplit = canSplitHand(hand);
 
         let raw;
         let handLabel;
 
         if (canSplit) {
           const r0 = hand.cards[0].rank;
-          const pKey = ['10', 'J', 'Q', 'K'].includes(r0) ? 'T' : r0;
+          const r1 = hand.cards[1].rank;
+          const pKey = hand.cards[0].value === 10 ? 'T' : r0;
           raw = STRAT_PAIR[pKey] ? STRAT_PAIR[pKey][dIdx] : 'S';
-          handLabel = `${r0},${r0}`;
+          handLabel = `${r0},${r1}`;
         } else if (isSoft) {
           if (total >= 20) raw = 'S';
           else if (total <= 12) raw = 'H';
-          else raw = STRAT_SOFT[total][dIdx];
+          else raw = STRAT_SOFT[total] ? STRAT_SOFT[total][dIdx] : 'S';
           handLabel = hand.cards.length === 2 ? `Y${total} (A,${total - 11})` : `Y${total}`;
         } else {
           if (total >= 17) raw = 'S';
           else if (total <= 8) raw = 'H';
-          else raw = STRAT_HARD[total][dIdx];
+          else raw = STRAT_HARD[total] ? STRAT_HARD[total][dIdx] : 'S';
           handLabel = String(total);
         }
 
@@ -1081,24 +1344,26 @@
 
       function evaluateCoach(chosenCode, hand) {
         if (!save.coachEnabled || !dealerCards.length) return;
-        const { best, handLabel, dLabel } = getRecommendedMove(hand, dealerCards[0]);
-        if (chosenCode === best) {
-          save.coach.correct++;
-          showCoachToast(true, `✓ Doğru: ${handLabel} vs ${dLabel} → ${MOVE_LABEL[best]}`);
-        } else {
-          save.coach.wrong++;
-          const key = `${handLabel}|${dLabel}|${chosenCode}|${best}`;
-          if (!save.coach.mistakes[key]) {
-            save.coach.mistakes[key] = {
-              hand: `${handLabel} vs ${dLabel}`,
-              chosen: MOVE_LABEL[chosenCode],
-              best: MOVE_LABEL[best],
-              count: 0
-            };
+        try {
+          const { best, handLabel, dLabel } = getRecommendedMove(hand, dealerCards[0]);
+          if (chosenCode === best) {
+            save.coach.correct++;
+            showCoachToast(true, `✓ Doğru: ${handLabel} vs ${dLabel} → ${MOVE_LABEL[best]}`);
+          } else {
+            save.coach.wrong++;
+            const key = `${handLabel}|${dLabel}|${chosenCode}|${best}`;
+            if (!save.coach.mistakes[key]) {
+              save.coach.mistakes[key] = {
+                hand: `${handLabel} vs ${dLabel}`,
+                chosen: MOVE_LABEL[chosenCode],
+                best: MOVE_LABEL[best],
+                count: 0
+              };
+            }
+            save.coach.mistakes[key].count++;
+            showCoachToast(false, `✗ ${handLabel} vs ${dLabel}: ${MOVE_LABEL[chosenCode]} yerine ${MOVE_LABEL[best]}`);
           }
-          save.coach.mistakes[key].count++;
-          showCoachToast(false, `✗ ${handLabel} vs ${dLabel}: ${MOVE_LABEL[chosenCode]} yerine ${MOVE_LABEL[best]}`);
-        }
+        } catch {}
       }
 
       function haptic(ms = 12) {
@@ -1171,7 +1436,7 @@
         ));
       }
 
-      function buildShoe() {
+      function buildShoe(animate = false) {
         shoe = [];
         for (let d = 0; d < NUM_DECKS; d++) {
           for (const suit of SUITS) {
@@ -1179,7 +1444,7 @@
               let value = parseInt(rank, 10);
               if (rank === 'A') value = 11;
               else if (['J', 'Q', 'K'].includes(rank)) value = 10;
-              shoe.push({ rank, suit: suit.s, red: suit.red, value });
+              shoe.push({ rank, suit: suit.s, red: suit.red, value, _fresh: false });
             }
           }
         }
@@ -1187,11 +1452,18 @@
           const j = Math.floor(Math.random() * (i + 1));
           [shoe[i], shoe[j]] = [shoe[j], shoe[i]];
         }
+        if (animate && shoeDeckEl) {
+          shoeDeckEl.classList.remove('shuffling');
+          void shoeDeckEl.offsetWidth;
+          shoeDeckEl.classList.add('shuffling');
+        }
       }
 
       function drawCard() {
-        if (shoe.length < 15) buildShoe();
-        return shoe.pop();
+        if (shoe.length < 15) buildShoe(true);
+        const card = shoe.pop();
+        card._fresh = true;
+        return card;
       }
 
       function handTotal(cards) {
@@ -1218,6 +1490,38 @@
         return div;
       }
 
+      function animateCardFromDeck(cardEl) {
+        if (!shoeDeckEl || !cardEl) return;
+        const deckRect = shoeDeckEl.getBoundingClientRect();
+        const cardRect = cardEl.getBoundingClientRect();
+        if (!deckRect.width || !cardRect.width) return;
+
+        const dx = (deckRect.left + deckRect.width / 2) - (cardRect.left + cardRect.width / 2);
+        const dy = (deckRect.top + deckRect.height / 2) - (cardRect.top + cardRect.height / 2);
+        const sx = deckRect.width / cardRect.width;
+        const sy = deckRect.height / cardRect.height;
+
+        cardEl.style.transformOrigin = 'center center';
+        cardEl.style.zIndex = '30';
+
+        if (cardEl.animate) {
+          const anim = cardEl.animate(
+            [
+              { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy}) rotate(-18deg)`, opacity: 0.92 },
+              { transform: 'translate(0px, 0px) scale(1, 1) rotate(0deg)', opacity: 1 }
+            ],
+            {
+              duration: speedCfg().flyMs,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+            }
+          );
+          anim.onfinish = () => { cardEl.style.zIndex = ''; };
+          anim.oncancel = () => { cardEl.style.zIndex = ''; };
+        } else {
+          cardEl.style.zIndex = '';
+        }
+      }
+
       function renderControlsUI() {
         coachBtn.classList.toggle('coach-on', save.coachEnabled);
         coachBtn.textContent = save.coachEnabled ? 'Koç ✓' : 'Koç';
@@ -1235,18 +1539,34 @@
         });
       }
 
+      function renderShoeVisual() {
+        const ratio = Math.max(0.08, Math.min(1, shoe.length / TOTAL_CARDS));
+        shoeDepthEl.style.height = Math.round(4 + ratio * 12) + 'px';
+        shoeCountEl.textContent = shoe.length;
+        shoeCountEl.classList.toggle('low', shoe.length <= RESHUFFLE_AT + 24);
+      }
+
       function render() {
         balanceEl.textContent = fmt(save.balance);
         shoeInfoEl.textContent = `Avrupa · ${NUM_DECKS} Deste · ${shoe.length} Kart`;
         renderControlsUI();
+        renderShoeVisual();
 
         const totalBet = playerHands.length
           ? playerHands.reduce((a, h) => a + h.bet, 0)
           : currentBet;
         betDisplayEl.textContent = fmt(totalBet);
 
+        const pendingFlights = [];
+
+        // Dealer cards
         dealerCardsEl.innerHTML = '';
-        dealerCards.forEach((c) => dealerCardsEl.appendChild(createCardEl(c)));
+        dealerCardsEl.className = 'cards' + (dealerCards.length >= 5 ? ' compact' : '');
+        dealerCards.forEach((c) => {
+          const cardEl = createCardEl(c);
+          dealerCardsEl.appendChild(cardEl);
+          if (c._fresh) pendingFlights.push({ el: cardEl, card: c });
+        });
 
         if (dealerCards.length === 0) {
           dealerScoreEl.textContent = '-';
@@ -1257,13 +1577,23 @@
           dealerScoreEl.className = 'score-badge' + (dt > 21 ? ' bust' : (isNaturalBJ(dealerCards) ? ' bj' : ''));
         }
 
+        // Player hands (1–4)
         playerHandsEl.innerHTML = '';
+        playerHandsEl.className = 'hands-wrapper' + (playerHands.length > 1 ? ` multi-${playerHands.length}` : '');
         playerHands.forEach((hand, i) => {
           const box = document.createElement('div');
-          box.className = 'hand-box' + (state === 'PLAYER' && i === activeHandIndex ? ' active' : '');
+          let boxCls = 'hand-box';
+          if (state === 'PLAYER' && i === activeHandIndex) boxCls += ' active';
+          if (state === 'RESULT' && hand.resultCls) boxCls += ' res-' + hand.resultCls;
+          box.className = boxCls;
+
           const cardsDiv = document.createElement('div');
-          cardsDiv.className = 'cards';
-          hand.cards.forEach(c => cardsDiv.appendChild(createCardEl(c)));
+          cardsDiv.className = 'cards' + (playerHands.length === 1 && hand.cards.length >= 5 ? ' compact' : '');
+          hand.cards.forEach((c) => {
+            const cardEl = createCardEl(c);
+            cardsDiv.appendChild(cardEl);
+            if (c._fresh) pendingFlights.push({ el: cardEl, card: c });
+          });
           box.appendChild(cardsDiv);
 
           if (playerHands.length > 1) {
@@ -1271,9 +1601,27 @@
             meta.className = 'hand-meta';
             meta.textContent = `${handTotal(hand.cards)} · ${fmt(hand.bet)}`;
             box.appendChild(meta);
+
+            if (state === 'RESULT' && hand.resultText) {
+              const tag = document.createElement('div');
+              tag.className = 'hand-res-tag ' + (hand.resultCls || '');
+              tag.textContent = hand.resultText;
+              box.appendChild(tag);
+            }
           }
           playerHandsEl.appendChild(box);
         });
+
+        // Newly drawn cards fly out of the deck
+        if (pendingFlights.length > 0) {
+          shoeDeckEl.classList.remove('dealing');
+          void shoeDeckEl.offsetWidth;
+          shoeDeckEl.classList.add('dealing');
+          pendingFlights.forEach(({ el: cardEl, card }) => {
+            animateCardFromDeck(cardEl);
+            card._fresh = false;
+          });
+        }
 
         if (playerHands.length === 0) {
           playerScoreEl.textContent = '-';
@@ -1290,21 +1638,23 @@
         resultControls.classList.toggle('hidden', state !== 'RESULT');
 
         if (state === 'BETTING') {
+          const maxBet = Math.floor(save.balance);
+          const halfBet = Math.floor(save.balance / 2);
           document.querySelectorAll('.chip').forEach(btn => {
             const v = Number(btn.dataset.val);
             btn.disabled = currentBet + v > save.balance;
           });
+          halfBetBtn.disabled = halfBet <= 0 || currentBet === halfBet;
+          allInBtn.disabled = maxBet <= 0 || currentBet === maxBet;
           dealBtn.disabled = currentBet <= 0 || currentBet > save.balance;
           clearBetBtn.disabled = currentBet <= 0;
         }
 
         if (state === 'PLAYER') {
           const hand = playerHands[activeHandIndex];
-          const canDouble = hand.cards.length === 2 && save.balance >= hand.bet;
-          const canSplit = playerHands.length === 1 && hand.cards.length === 2 &&
-            hand.cards[0].rank === hand.cards[1].rank && save.balance >= hand.bet;
+          const canDouble = hand.cards.length === 2 && !hand.splitAces && save.balance >= hand.bet;
           doubleBtn.disabled = !canDouble;
-          splitBtn.disabled = !canSplit;
+          splitBtn.disabled = !canSplitHand(hand);
         }
 
         if (state === 'RESULT') {
@@ -1321,7 +1671,8 @@
         try {
           haptic(15);
           if (shoe.length < RESHUFFLE_AT) {
-            buildShoe();
+            buildShoe(true);
+            renderShoeVisual();
             setStatus('Deste yeniden karıştırıldı!');
             await sleep(speedCfg().shuffle);
           }
@@ -1331,7 +1682,7 @@
 
           currentBet = bet;
           dealerCards = [];
-          playerHands = [{ cards: [], bet, done: false, fromSplit: false }];
+          playerHands = [{ cards: [], bet, done: false, fromSplit: false, splitAces: false, resultText: '', resultCls: '' }];
           activeHandIndex = 0;
           state = 'DEAL';
           setStatus('Kartlar dağıtılıyor...');
@@ -1375,10 +1726,11 @@
 
       async function hit() {
         if (actionLock || state !== 'PLAYER') return;
+        const hand = playerHands[activeHandIndex];
+        if (!hand || hand.splitAces) return;
         actionLock = true;
         try {
           haptic(10);
-          const hand = playerHands[activeHandIndex];
           evaluateCoach('H', hand);
           save.moves.hit++;
           persist();
@@ -1406,10 +1758,11 @@
 
       async function stand() {
         if (actionLock || state !== 'PLAYER') return;
+        const hand = playerHands[activeHandIndex];
+        if (!hand) return;
         actionLock = true;
         try {
           haptic(10);
-          const hand = playerHands[activeHandIndex];
           evaluateCoach('S', hand);
           save.moves.stand++;
           persist();
@@ -1425,7 +1778,7 @@
       async function doubleDown() {
         if (actionLock || state !== 'PLAYER') return;
         const hand = playerHands[activeHandIndex];
-        if (hand.cards.length !== 2 || save.balance < hand.bet) return;
+        if (!hand || hand.cards.length !== 2 || hand.splitAces || save.balance < hand.bet) return;
         actionLock = true;
         try {
           haptic(18);
@@ -1448,9 +1801,8 @@
 
       async function splitHand() {
         if (actionLock || state !== 'PLAYER') return;
-        const hand = playerHands[0];
-        if (playerHands.length !== 1 || hand.cards.length !== 2) return;
-        if (hand.cards[0].rank !== hand.cards[1].rank || save.balance < hand.bet) return;
+        const hand = playerHands[activeHandIndex];
+        if (!canSplitHand(hand)) return;
         actionLock = true;
         try {
           haptic(18);
@@ -1458,45 +1810,54 @@
           save.moves.split++;
           save.balance -= hand.bet;
           persist();
+
+          const idx = activeHandIndex;
           const c1 = hand.cards[0];
           const c2 = hand.cards[1];
-          playerHands = [
-            { cards: [c1], bet: hand.bet, done: false, fromSplit: true },
-            { cards: [c2], bet: hand.bet, done: false, fromSplit: true }
-          ];
-          activeHandIndex = 0;
+          const isAces = c1.rank === 'A';
+          const h1 = { cards: [c1], bet: hand.bet, done: isAces, fromSplit: true, splitAces: isAces, resultText: '', resultCls: '' };
+          const h2 = { cards: [c2], bet: hand.bet, done: isAces, fromSplit: true, splitAces: isAces, resultText: '', resultCls: '' };
+
+          playerHands.splice(idx, 1, h1, h2);
+          activeHandIndex = idx;
           playCardSound(0.96);
           render();
           await sleep(speedCfg().splitDeal);
 
-          playerHands[0].cards.push(drawCard());
+          h1.cards.push(drawCard());
           playCardSound(1.04);
           render();
           await sleep(speedCfg().splitDeal);
 
-          playerHands[1].cards.push(drawCard());
+          h2.cards.push(drawCard());
           playCardSound(1.08);
           render();
 
-          const h0Is21 = handTotal(playerHands[0].cards) === 21;
-          const h1Is21 = handTotal(playerHands[1].cards) === 21;
+          if (handTotal(h1.cards) === 21) h1.done = true;
+          if (handTotal(h2.cards) === 21) h2.done = true;
 
-          if (h0Is21 && h1Is21) {
+          if (isAces) {
+            setStatus("Aslar bölündü · 1'er kart verildi");
+            await sleep(speedCfg().shuffle);
+            await nextHandOrDealer();
+            return;
+          }
+
+          if (h1.done && h2.done) {
             setStatus('İki el de 21!');
             await sleep(speedCfg().shuffle);
-            await runDealerTurn();
+            await nextHandOrDealer();
             return;
           }
 
-          if (h0Is21) {
-            playerHands[0].done = true;
-            activeHandIndex = 1;
-            setStatus('1. El 21! 2. El için hamleni seç');
-            render();
+          if (h1.done) {
+            setStatus(`${idx + 1}. El 21!`);
+            await sleep(speedCfg().hit21);
+            await nextHandOrDealer();
             return;
           }
 
-          setStatus('1. El için hamleni seç');
+          setStatus(`${idx + 1}. El için hamleni seç`);
           render();
         } finally {
           actionLock = false;
@@ -1504,11 +1865,13 @@
       }
 
       async function nextHandOrDealer() {
-        if (activeHandIndex < playerHands.length - 1) {
-          activeHandIndex++;
-          setStatus(`${activeHandIndex + 1}. El için hamleni seç`);
-          render();
-          return;
+        for (let i = activeHandIndex + 1; i < playerHands.length; i++) {
+          if (!playerHands[i].done) {
+            activeHandIndex = i;
+            setStatus(`${activeHandIndex + 1}. El için hamleni seç`);
+            render();
+            return;
+          }
         }
         await runDealerTurn();
       }
@@ -1556,29 +1919,43 @@
             if (hIsNatBJ) {
               totalReturn += betAmt;
               save.pushes++;
+              h.resultText = 'Berabere';
+              h.resultCls = 'push';
               msgs.push('Berabere');
             } else {
               recordLoss('dealerBJ', 'Krupiye Blackjack', h.cards, dealerCards, betAmt);
+              h.resultText = 'Krup. BJ';
+              h.resultCls = 'lose';
               msgs.push('Krupiye BJ');
             }
           } else if (hIsNatBJ) {
             totalReturn += betAmt + betAmt * 1.5;
             save.wins++;
             save.blackjacks++;
+            h.resultText = 'Blackjack';
+            h.resultCls = 'win';
             msgs.push('Blackjack');
           } else if (pt > 21) {
             recordLoss('bust', "21'i Geçtin", h.cards, dealerCards, betAmt);
+            h.resultText = 'Battın';
+            h.resultCls = 'lose';
             msgs.push('Battın');
           } else if (dt > 21 || pt > dt) {
             totalReturn += betAmt * 2;
             save.wins++;
+            h.resultText = 'Kazandın';
+            h.resultCls = 'win';
             msgs.push('Kazandın');
           } else if (pt === dt) {
             totalReturn += betAmt;
             save.pushes++;
+            h.resultText = 'Berabere';
+            h.resultCls = 'push';
             msgs.push('Berabere');
           } else {
             recordLoss('dealerHigher', 'Krupiye Yüksek', h.cards, dealerCards, betAmt);
+            h.resultText = 'Kaybettin';
+            h.resultCls = 'lose';
             msgs.push('Kaybettin');
           }
         }
@@ -1589,7 +1966,14 @@
         state = 'RESULT';
 
         const net = totalReturn - totalBet;
-        const summary = playerHands.length > 1 ? `${msgs.join(' / ')} · ` : (dBJ && !pNaturalBJ ? 'Krupiye Blackjack · ' : '');
+        let summary = '';
+        if (playerHands.length === 2) {
+          summary = `${msgs.join(' / ')} · `;
+        } else if (playerHands.length > 2) {
+          summary = `${playerHands.length} El · `;
+        } else if (dBJ && !pNaturalBJ) {
+          summary = 'Krupiye Blackjack · ';
+        }
 
         if (net > 0) {
           beep(780, 0.14, 'sine', 0.09);
@@ -1763,6 +2147,24 @@
         });
       });
 
+      halfBetBtn.addEventListener('click', () => {
+        const half = Math.floor(save.balance / 2);
+        if (state !== 'BETTING' || half <= 0) return;
+        currentBet = half;
+        haptic(10);
+        beep(700, 0.035, 'sine', 0.05);
+        render();
+      });
+
+      allInBtn.addEventListener('click', () => {
+        const maxBet = Math.floor(save.balance);
+        if (state !== 'BETTING' || maxBet <= 0) return;
+        currentBet = maxBet;
+        haptic(14);
+        beep(760, 0.04, 'sine', 0.06);
+        render();
+      });
+
       clearBetBtn.addEventListener('click', () => {
         currentBet = 0;
         haptic(8);
@@ -1876,7 +2278,6 @@
         render();
       });
 
-      // Çevrimdışı Service Worker kaydı
       const offlineStatus = el('offlineStatus');
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('./sw.js')
@@ -1891,7 +2292,7 @@
       }
 
       applySpeedCSS();
-      buildShoe();
+      buildShoe(false);
       render();
     })();
   </script>
