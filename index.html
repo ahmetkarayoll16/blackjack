@@ -598,6 +598,39 @@
       will-change: transform;
     }
 
+    .card.card-back {
+      background:
+        repeating-linear-gradient(45deg, var(--deck-pattern) 0 5px, transparent 5px 10px),
+        repeating-linear-gradient(-45deg, var(--deck-pattern) 0 5px, transparent 5px 10px),
+        linear-gradient(155deg, var(--deck-1) 0%, var(--deck-2) 100%);
+      border: 2px solid var(--deck-border);
+      box-shadow: inset 0 0 0 2px var(--deck-trim), 0 8px 18px rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: var(--deck-mark);
+    }
+
+    .card-back-mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 6.2vw, 28px);
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.94;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+    }
+
+    .card.card-reveal {
+      animation: holeCardReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    @keyframes holeCardReveal {
+      0% { transform: scaleX(0.08); filter: brightness(0.75); }
+      55% { transform: scaleX(1.06); filter: brightness(1.08); }
+      100% { transform: scaleX(1); filter: brightness(1); }
+    }
+
     .cards.compact { padding-left: 34px; }
     .cards.compact .card { margin-left: -36px; }
 
@@ -1246,7 +1279,7 @@
           <div class="streak-pill hidden" id="streakPill">🔥 1</div>
         </div>
         <div class="shoe-note limit-line" id="tableLimitInfo">Klasik Masa · Min $10 · Max $250</div>
-        <div class="shoe-note" id="shoeInfo">Avrupa · 6 Deste · 312 Kart</div>
+        <div class="shoe-note" id="shoeInfo">Amerikan · 6 Deste · 312 Kart</div>
       </div>
 
       <section class="zone">
@@ -1321,7 +1354,7 @@
         </div>
       </div>
 
-      <div class="modal-sec-title">Strateji Koçu (ENHC · S17 · DAS)</div>
+      <div class="modal-sec-title">Strateji Koçu (Amerikan · S17 · DAS · Peek)</div>
       <div class="stat-grid three">
         <div class="stat-card"><div class="label-xs">Doğruluk</div><div class="stat-num green" id="stCoachAcc">-</div></div>
         <div class="stat-card"><div class="label-xs">Doğru</div><div class="stat-num" id="stCoachOk">0</div></div>
@@ -1387,7 +1420,7 @@
         <div class="setting-inline">
           <div>
             <div class="setting-title">Temel Strateji Koçu</div>
-            <div class="setting-sub">ENHC · 6 Deste · S17 · DAS · 4 El Split</div>
+            <div class="setting-sub">Amerikan · 6 Deste · S17 · DAS · Peek · 4 El Split</div>
           </div>
           <button class="toggle-pill" id="coachToggleBtn">Kapalı</button>
         </div>
@@ -1397,7 +1430,7 @@
         <div class="setting-inline">
           <div>
             <div class="setting-title">Ses Efektleri</div>
-            <div class="setting-sub">MP3 kart, çip, karıştırma, çift kazanma ve masa atlama</div>
+            <div class="setting-sub">MP3 kart, çip, karıştırma, kazanma, Blackjack, seri ve masa atlama</div>
           </div>
           <button class="toggle-pill" id="soundToggleBtn">Açık</button>
         </div>
@@ -1418,7 +1451,9 @@
         shuffle: 'shuffle.mp3',
         win1: 'win1.mp3',
         win2: 'win2.mp3',
-        levelup: 'levelup.mp3'
+        levelup: 'levelup.mp3',
+        blackjack: 'blackjack.mp3',
+        streak: 'streak.mp3'
       };
       // Her sesin seviyesini ayrı ayrı ayarlayabilirsin (0.0 – 1.5 arası)
       const SOUND_VOLUMES = {
@@ -1427,7 +1462,9 @@
         shuffle: 0.85,
         win1: 0.75,
         win2: 0.75,
-        levelup: 0.90
+        levelup: 0.90,
+        blackjack: 0.90,
+        streak: 0.90
       };
       // win2'nin win1'den kaç saniye sonra gireceği (0 = aynı anda)
       const WIN2_DELAY = 0;
@@ -1522,11 +1559,11 @@
         fast:   { deal: 180, splitDeal: 190, postBJ: 240, hitBust: 320,  hit21: 220, double: 280, dealer: 280,  shuffle: 280, flyMs: 170 }
       };
 
-      // Avrupa (No Hole Card), 6 Deste, S17, DAS, DOA, Teslim Yok
+      // Amerikan (Hole Card · Peek · Sigorta Yok), 6 Deste, S17, DAS, DOA, Teslim Yok
       const STRAT_HARD = {
         9:  ['H', 'D', 'D', 'D', 'D', 'H', 'H', 'H', 'H', 'H'],
         10: ['D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'H', 'H'],
-        11: ['D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'H', 'H'],
+        11: ['D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'H'],
         12: ['H', 'H', 'S', 'S', 'S', 'H', 'H', 'H', 'H', 'H'],
         13: ['S', 'S', 'S', 'S', 'S', 'H', 'H', 'H', 'H', 'H'],
         14: ['S', 'S', 'S', 'S', 'S', 'H', 'H', 'H', 'H', 'H'],
@@ -1551,10 +1588,10 @@
         '5': ['D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'H', 'H'],
         '6': ['P', 'P', 'P', 'P', 'P', 'H', 'H', 'H', 'H', 'H'],
         '7': ['P', 'P', 'P', 'P', 'P', 'P', 'H', 'H', 'H', 'H'],
-        '8': ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'H', 'H'],
+        '8': ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
         '9': ['P', 'P', 'P', 'P', 'P', 'S', 'P', 'P', 'S', 'S'],
         'T': ['S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S'],
-        'A': ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'H']
+        'A': ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P']
       };
 
       const MOVE_LABEL = { H: 'Kart Çek', S: 'Dur', D: 'Double', P: 'Split' };
@@ -1593,6 +1630,7 @@
       let currentBet = 0;
       let lastBet = currentTable().min;
       let dealerCards = [];
+      let dealerHoleHidden = false;
       let playerHands = [];
       let activeHandIndex = 0;
       let audioCtx = null;
@@ -1662,6 +1700,12 @@
         return save.tableLevel;
       }
 
+      function getActiveDeckMark() {
+        const lvl = getActiveThemeLevel();
+        const tbl = TABLES[lvl - 1] || TABLES[0];
+        return tbl.deckMark;
+      }
+
       function applyTheme() {
         const lvl = getActiveThemeLevel();
         document.documentElement.setAttribute('data-theme', String(lvl));
@@ -1669,6 +1713,9 @@
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', tbl.themeColor);
         if (shoeMarkEl) shoeMarkEl.textContent = tbl.deckMark;
+        document.querySelectorAll('.card-back-mark').forEach((m) => {
+          m.textContent = tbl.deckMark;
+        });
       }
 
       const speedCfg = () => SPEEDS[save.speed] || SPEEDS.normal;
@@ -1755,6 +1802,10 @@
         if (streak >= 5) return 0.50;
         if (streak >= 3) return 0.25;
         return 0;
+      }
+
+      function isStreakThreshold(streak) {
+        return streak === 3 || streak === 5;
       }
 
       function applyRoundStreak(baseNet) {
@@ -2133,6 +2184,28 @@
         } catch {}
       }
 
+      function playBlackjackSound(streak = 0) {
+        if (playBuffer('blackjack', { rate: 1 })) return;
+        playWinSound(true, streak);
+      }
+
+      function playStreakSound(streak = 0) {
+        if (playBuffer('streak', { rate: 1 })) return;
+        playWinSound(false, streak);
+      }
+
+      function playRoundWinAudio({ isBJ = false, streak = 0 } = {}) {
+        if (isBJ) {
+          playBlackjackSound(streak);
+          return;
+        }
+        if (isStreakThreshold(streak)) {
+          playStreakSound(streak);
+          return;
+        }
+        playWinSound(false, streak);
+      }
+
       function playLevelUpSound(delay = 0) {
         if (playBuffer('levelup', { rate: 1, delay })) return;
 
@@ -2347,7 +2420,7 @@
               let value = parseInt(rank, 10);
               if (rank === 'A') value = 11;
               else if (['J', 'Q', 'K'].includes(rank)) value = 10;
-              shoe.push({ rank, suit: suit.s, red: suit.red, value, _fresh: false });
+              shoe.push({ rank, suit: suit.s, red: suit.red, value, _fresh: false, _reveal: false });
             }
           }
         }
@@ -2367,6 +2440,7 @@
         if (shoe.length < 15) buildShoe(true);
         const card = shoe.pop();
         card._fresh = true;
+        card._reveal = false;
         return card;
       }
 
@@ -2462,9 +2536,15 @@
         return '';
       }
 
-      function createCardEl(card) {
+      function createCardEl(card, isFaceDown = false) {
         const div = document.createElement('div');
-        div.className = 'card' + (card.red ? ' red' : '');
+        if (isFaceDown) {
+          div.className = 'card card-back';
+          div.setAttribute('aria-label', 'Kapalı kart');
+          div.innerHTML = `<div class="card-back-mark">${getActiveDeckMark()}</div>`;
+          return div;
+        }
+        div.className = 'card' + (card.red ? ' red' : '') + (card._reveal ? ' card-reveal' : '');
         div.innerHTML = `
           <div class="card-corner"><span>${card.rank}</span><span>${card.suit}</span></div>
           <div class="card-suit-mid">${card.suit}</div>
@@ -2618,7 +2698,7 @@
         const tbl = currentTable();
         animateBalanceTo(save.balance, !instantBalance);
         tableLimitInfoEl.textContent = `${tbl.name} · Min ${fmt(tbl.min)} · Max ${fmt(tbl.max)}`;
-        shoeInfoEl.textContent = `Avrupa · ${NUM_DECKS} Deste · ${shoe.length} Kart`;
+        shoeInfoEl.textContent = `Amerikan · ${NUM_DECKS} Deste · ${shoe.length} Kart`;
         renderProgressHeader(tbl);
         renderStreakPill();
         renderControlsUI();
@@ -2632,22 +2712,27 @@
 
         const pendingFlights = [];
 
-        // Dealer cards
+        // Dealer cards (Amerikan: 2. kart kapalı olabilir)
         dealerCardsEl.innerHTML = '';
         dealerCardsEl.className = 'cards' + (dealerCards.length >= 5 ? ' compact' : '');
-        dealerCards.forEach((c) => {
-          const cardEl = createCardEl(c);
+        dealerCards.forEach((c, idx) => {
+          const isFaceDown = dealerHoleHidden && idx === 1;
+          const cardEl = createCardEl(c, isFaceDown);
           dealerCardsEl.appendChild(cardEl);
           if (c._fresh) pendingFlights.push({ el: cardEl, card: c });
+          if (!isFaceDown && c._reveal) c._reveal = false;
         });
 
         if (dealerCards.length === 0) {
           dealerScoreEl.textContent = '-';
           dealerScoreEl.className = 'score-badge';
+        } else if (dealerHoleHidden && dealerCards.length >= 2) {
+          dealerScoreEl.textContent = handTotal([dealerCards[0]]);
+          dealerScoreEl.className = 'score-badge';
         } else {
           const dt = handTotal(dealerCards);
           dealerScoreEl.textContent = dt;
-          dealerScoreEl.className = 'score-badge' + (dt > 21 ? ' bust' : (isNaturalBJ(dealerCards) ? ' bj' : ''));
+          dealerScoreEl.className = 'score-badge' + (dt > 21 ? ' bust' : (dealerCards.length >= 2 && isNaturalBJ(dealerCards) ? ' bj' : ''));
         }
 
         // Player hands (1–4)
@@ -2734,7 +2819,7 @@
 
         if (state === 'PLAYER') {
           const hand = playerHands[activeHandIndex];
-          const canDouble = hand.cards.length === 2 && !hand.splitAces && save.balance >= hand.bet;
+          const canDouble = Boolean(hand && hand.cards.length === 2 && !hand.splitAces && save.balance >= hand.bet);
           doubleBtn.disabled = !canDouble;
           splitBtn.disabled = !canSplitHand(hand);
         }
@@ -2752,7 +2837,7 @@
 
       const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-      async function startRound(bet) {
+      async function startRound(bet, opts = {}) {
         if (actionLock || pendingBankrupt || (state !== 'BETTING' && state !== 'RESULT')) return;
         const tbl = currentTable();
         const cap = Math.min(Math.floor(save.balance), tbl.max);
@@ -2772,52 +2857,70 @@
 
           currentBet = bet;
           dealerCards = [];
+          dealerHoleHidden = false;
           playerHands = [{ cards: [], bet, done: false, fromSplit: false, splitAces: false, resultText: '', resultCls: '', handNet: 0 }];
           activeHandIndex = 0;
           state = 'DEAL';
           setStatus('Kartlar dağıtılıyor...');
           render();
 
+          if (opts.chipDelay) await sleep(opts.chipDelay);
+
+          // Amerikan dağıtım sırası: Sen (açık) -> Krupiye (açık) -> Sen (açık) -> Krupiye (kapalı)
           playerHands[0].cards.push(drawCard()); playCardSound(1.05); render(); await sleep(speedCfg().deal);
           dealerCards.push(drawCard());          playCardSound(0.92); render(); await sleep(speedCfg().deal);
           playerHands[0].cards.push(drawCard()); playCardSound(1.10); render(); await sleep(speedCfg().deal);
+          dealerHoleHidden = true;
+          dealerCards.push(drawCard());          playCardSound(0.88); render(); await sleep(speedCfg().deal);
 
           const pBJ = isNaturalBJ(playerHands[0].cards);
-          const dealerCanBJ = dealerCards[0].value >= 10;
 
+          // Oyuncu doğal Blackjack: krupiyeye bakmadan anında 3:2 ödeme
           if (pBJ) {
-            if (!dealerCanBJ) {
-              const baseProfit = bet * 1.5;
-              const st = applyRoundStreak(baseProfit);
-              const totalProfit = baseProfit + st.bonus;
-              save.balance += bet + totalProfit;
-              save.wins++;
-              save.blackjacks++;
-              pushBalanceHistory();
-              state = 'RESULT';
-              playWinSound(true, st.streak);
-              const note = evaluateProgress();
-              persist();
-              if (!note && (st.streak === 3 || st.streak === 5)) {
-                showToast('gold', `🔥 ${st.streak}'lü seri! +%${Math.round(st.rate * 100)} bonus aktif`, 2400);
-              }
-              const streakNote = st.bonus > 0 ? ` (+${fmt(st.bonus)} seri)` : '';
-              setStatus(`Blackjack! +${fmt(totalProfit)}${streakNote}${note ? ' · ' + note : ''}`, 'win');
+            const baseProfit = bet * 1.5;
+            const st = applyRoundStreak(baseProfit);
+            const totalProfit = baseProfit + st.bonus;
+            save.balance += bet + totalProfit;
+            save.wins++;
+            save.blackjacks++;
+            pushBalanceHistory();
+            state = 'RESULT';
+            playRoundWinAudio({ isBJ: true, streak: st.streak });
+            const note = evaluateProgress();
+            persist();
+            if (!note && isStreakThreshold(st.streak)) {
+              showToast('gold', `🔥 ${st.streak}'lü seri! +%${Math.round(st.rate * 100)} bonus aktif`, 2400);
+            }
+            const streakNote = st.bonus > 0 ? ` (+${fmt(st.bonus)} seri)` : '';
+            setStatus(`Blackjack! +${fmt(totalProfit)}${streakNote}${note ? ' · ' + note : ''}`, 'win');
+            render();
+            triggerWinEffects({
+              totalNet: totalProfit,
+              streak: st.streak,
+              streakBonus: st.bonus,
+              isBJ: true,
+              handNets: [baseProfit]
+            });
+            return;
+          }
+
+          // Sigortasız Amerikan Peek: krupiyenin açık kartı 10 veya A ise kapalı kart kontrol edilir
+          if (dealerCards[0].value >= 10) {
+            setStatus('Krupiye kapalı karta bakıyor...');
+            await sleep(speedCfg().postBJ);
+            if (isNaturalBJ(dealerCards)) {
+              dealerHoleHidden = false;
+              dealerCards[1]._reveal = true;
+              playCardSound(0.90);
               render();
-              triggerWinEffects({
-                totalNet: totalProfit,
-                streak: st.streak,
-                streakBonus: st.bonus,
-                isBJ: true,
-                handNets: [baseProfit]
-              });
-              return;
-            } else {
-              setStatus('Blackjack! Krupiye kontrol ediliyor...');
-              await sleep(speedCfg().postBJ);
+              await sleep(Math.min(380, speedCfg().postBJ));
               await runDealerTurn();
               return;
             }
+            state = 'PLAYER';
+            setStatus('Krupiyede BJ yok · Hamleni seç');
+            render();
+            return;
           }
 
           state = 'PLAYER';
@@ -2956,6 +3059,7 @@
 
           if (h1.done) {
             setStatus(`${idx + 1}. El 21!`);
+            render();
             await sleep(speedCfg().hit21);
             await nextHandOrDealer();
             return;
@@ -2972,6 +3076,7 @@
         for (let i = activeHandIndex + 1; i < playerHands.length; i++) {
           if (!playerHands[i].done) {
             activeHandIndex = i;
+            state = 'PLAYER';
             setStatus(`${activeHandIndex + 1}. El için hamleni seç`);
             render();
             return;
@@ -2987,19 +3092,28 @@
         const pNaturalBJ = playerHands.length === 1 && !playerHands[0].fromSplit && isNaturalBJ(playerHands[0].cards);
         const allBusted = playerHands.every(h => handTotal(h.cards) > 21);
 
-        if (!allBusted && dealerCards.length === 1) {
+        // Kapalı kartı çevir
+        const shouldReveal = dealerHoleHidden && dealerCards.length >= 2 && !pNaturalBJ;
+        if (shouldReveal) {
+          dealerHoleHidden = false;
+          dealerCards[1]._reveal = true;
+          playCardSound(0.90);
+          setStatus(allBusted ? '' : 'Krupiye kapalı kartı açtı');
+          render();
+          if (!allBusted) await sleep(speedCfg().dealer);
+        } else if (!allBusted && dealerCards.length === 1) {
           setStatus('Krupiye 2. kartını çekiyor...');
           await sleep(speedCfg().dealer);
           dealerCards.push(drawCard());
           playCardSound(0.90);
           render();
+          await sleep(speedCfg().dealer);
         }
 
         const dBJ = isNaturalBJ(dealerCards);
 
-        if (!allBusted && !dBJ && !pNaturalBJ) {
+        if (!allBusted && !dBJ && !pNaturalBJ && handTotal(dealerCards) < 17) {
           setStatus('Krupiye oynuyor...');
-          await sleep(speedCfg().dealer);
           while (handTotal(dealerCards) < 17) {
             dealerCards.push(drawCard());
             playCardSound(0.90);
@@ -3093,7 +3207,7 @@
         let baseMsg = '';
         let baseCls = '';
         if (net > 0) {
-          playWinSound(pNaturalBJ, st.streak);
+          playRoundWinAudio({ isBJ: pNaturalBJ && !dBJ, streak: st.streak });
           const streakNote = st.bonus > 0 ? ` (+${fmt(st.bonus)} seri)` : '';
           baseMsg = `${summary}${pNaturalBJ ? 'Blackjack!' : 'Kazandın!'} +${fmt(net)}${streakNote}`;
           baseCls = 'win';
@@ -3109,7 +3223,7 @@
 
         const progNote = evaluateProgress();
         persist();
-        if (!progNote && net > 0 && (st.streak === 3 || st.streak === 5)) {
+        if (!progNote && net > 0 && isStreakThreshold(st.streak)) {
           showToast('gold', `🔥 ${st.streak}'lü seri! +%${Math.round(st.rate * 100)} bonus aktif`, 2400);
         }
         setStatus(progNote ? `${baseMsg} · ${progNote}` : baseMsg, baseCls);
@@ -3311,11 +3425,14 @@
       splitBtn.addEventListener('click', splitHand);
 
       rebetBtn.addEventListener('click', () => {
-        if (pendingBankrupt) return;
+        if (actionLock || pendingBankrupt || state !== 'RESULT') return;
         const tbl = currentTable();
         const cap = Math.min(Math.floor(save.balance), tbl.max);
         const bet = Math.min(Math.max(lastBet, tbl.min), cap);
-        startRound(bet);
+        if (bet < tbl.min || bet > cap) return;
+        haptic(10);
+        playChipSound(1.0);
+        startRound(bet, { chipDelay: 120 });
       });
 
       newBetBtn.addEventListener('click', () => {
@@ -3324,6 +3441,7 @@
         currentBet = 0;
         playerHands = [];
         dealerCards = [];
+        dealerHoleHidden = false;
         setStatus('Bahsini seç ve başla');
         render();
       });
@@ -3399,6 +3517,7 @@
         state = 'BETTING';
         playerHands = [];
         dealerCards = [];
+        dealerHoleHidden = false;
         applyTheme();
         persist();
         setStatus('Aktif koşu Masa 1 ($1,000) olarak sıfırlandı');
@@ -3426,6 +3545,7 @@
         state = 'BETTING';
         playerHands = [];
         dealerCards = [];
+        dealerHoleHidden = false;
         applyTheme();
         persist();
         setStatus('Tüm veriler sıfırlandı');
