@@ -181,6 +181,21 @@
       color: var(--gold-light);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      width: fit-content;
+      transform-origin: left center;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .balance-val.bal-glow {
+      color: #a6ffc4;
+      text-shadow: 0 0 14px rgba(126, 242, 166, 0.72), 0 0 24px rgba(242, 220, 133, 0.45);
+      animation: balPop 0.55s ease;
+    }
+
+    @keyframes balPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.13); }
+      100% { transform: scale(1); }
     }
 
     .table-progress {
@@ -214,7 +229,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      transition: width 0.35s ease;
+      transition: width 0.42s ease;
     }
 
     .top-actions {
@@ -246,7 +261,7 @@
       color: #c8f9d8;
     }
 
-    /* Bildirim Bandı (Koç & Masa Değişimi) */
+    /* Bildirim Bandı */
     .coach-toast {
       position: fixed;
       top: calc(env(safe-area-inset-top) + 78px);
@@ -289,6 +304,78 @@
       background: rgba(74, 56, 12, 0.95);
       border: 1px solid var(--gold-light);
       color: #fff3c4;
+    }
+
+    /* Yüzen +$ & Kıvılcım Efektleri */
+    .float-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transform: translate(-50%, 0);
+      animation: floatUpPop 1.25s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    .float-pop-main {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      color: #8fffb6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78), 0 0 18px rgba(126, 242, 166, 0.65);
+      white-space: nowrap;
+    }
+
+    .float-pop.bj .float-pop-main {
+      font-size: 27px;
+      color: #fff0a6;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 22px rgba(242, 220, 133, 0.85);
+    }
+
+    .float-pop.streak-only .float-pop-main {
+      font-size: 16px;
+      color: #ffd57a;
+      background: rgba(68, 38, 6, 0.92);
+      border: 1px solid rgba(255, 213, 122, 0.85);
+      border-radius: 999px;
+      padding: 3px 10px;
+      text-shadow: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .float-pop-sub {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff1b8;
+      background: rgba(74, 42, 8, 0.92);
+      border: 1px solid rgba(242, 220, 133, 0.78);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes floatUpPop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.76); }
+      16% { opacity: 1; transform: translate(-50%, -14px) scale(1.12); }
+      72% { opacity: 1; transform: translate(-50%, -52px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -78px) scale(0.95); }
+    }
+
+    .fx-spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 54;
+      box-shadow: 0 0 8px currentColor;
+      will-change: transform, opacity;
     }
 
     /* Oyun Masası */
@@ -361,13 +448,8 @@
       font-weight: 800;
     }
 
-    .shoe-deck.dealing .shoe-top {
-      animation: deckKick 0.22s ease;
-    }
-
-    .shoe-deck.shuffling {
-      animation: deckShuffle 0.45s ease-in-out;
-    }
+    .shoe-deck.dealing .shoe-top { animation: deckKick 0.22s ease; }
+    .shoe-deck.shuffling { animation: deckShuffle 0.45s ease-in-out; }
 
     @keyframes deckKick {
       0% { transform: translate(0, 0) scale(1); }
@@ -465,7 +547,7 @@
       padding: 5px 6px;
       border-radius: 13px;
       border: 2px solid transparent;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.25s;
       min-width: 0;
     }
 
@@ -477,6 +559,16 @@
     .hand-box.res-win { border-color: rgba(126, 242, 166, 0.55); background: rgba(31, 143, 94, 0.14); }
     .hand-box.res-lose { border-color: rgba(255, 148, 154, 0.45); background: rgba(194, 62, 62, 0.14); }
     .hand-box.res-push { border-color: rgba(226, 232, 240, 0.35); background: rgba(255, 255, 255, 0.06); }
+
+    .hand-box.win-flash {
+      animation: handGlow 0.9s ease;
+    }
+
+    @keyframes handGlow {
+      0% { box-shadow: 0 0 0 0 rgba(242, 220, 133, 0.72), inset 0 0 0 rgba(126, 242, 166, 0.2); border-color: var(--gold-light); }
+      45% { box-shadow: 0 0 22px 6px rgba(126, 242, 166, 0.45), inset 0 0 18px rgba(242, 220, 133, 0.22); border-color: #8fffb6; }
+      100% { box-shadow: 0 0 0 0 rgba(126, 242, 166, 0); }
+    }
 
     .cards {
       display: flex;
@@ -582,7 +674,7 @@
     }
 
     .status-banner {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--gold-light);
@@ -595,6 +687,14 @@
     .status-banner.lose { color: #ff949a; }
     .status-banner.push { color: #e2e8f0; }
 
+    .pill-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     .bet-pill {
       display: inline-flex;
       align-items: center;
@@ -606,6 +706,55 @@
       font-size: 13px;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .bet-pill.glow-win {
+      animation: chipGlow 0.95s ease;
+    }
+
+    .bet-pill.glow-bj {
+      animation: chipGlowBJ 1.05s ease;
+    }
+
+    @keyframes chipGlow {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(126, 242, 166, 0.72); border-color: #8fffb6; background: rgba(24, 92, 58, 0.52); }
+      40% { transform: scale(1.1); box-shadow: 0 0 22px 6px rgba(126, 242, 166, 0.55), 0 0 34px 2px rgba(242, 220, 133, 0.38); border-color: var(--gold-light); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(126, 242, 166, 0); }
+    }
+
+    @keyframes chipGlowBJ {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(242, 220, 133, 0.88); border-color: #fff3b0; background: rgba(122, 86, 12, 0.65); }
+      38% { transform: scale(1.14); box-shadow: 0 0 28px 9px rgba(242, 220, 133, 0.68), 0 0 42px 4px rgba(255, 168, 76, 0.42); border-color: #fff6c2; }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(242, 220, 133, 0); }
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(68, 38, 12, 0.58);
+      border: 1px solid rgba(255, 184, 102, 0.42);
+      color: #ffd7a6;
+    }
+
+    .streak-pill.tier-1 {
+      background: rgba(128, 66, 10, 0.72);
+      border-color: rgba(242, 220, 133, 0.82);
+      color: #ffe99e;
+      box-shadow: 0 0 12px rgba(242, 182, 55, 0.32);
+    }
+
+    .streak-pill.tier-2 {
+      background: linear-gradient(135deg, rgba(168, 72, 10, 0.90), rgba(196, 132, 14, 0.88));
+      border-color: #fff1aa;
+      color: #fff9db;
+      box-shadow: 0 0 16px rgba(255, 194, 72, 0.55);
     }
 
     .hand-meta {
@@ -710,13 +859,13 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
-      transition: transform 0.08s;
+      transition: transform 0.08s, box-shadow 0.15s;
       touch-action: manipulation;
       font-variant-numeric: tabular-nums;
     }
 
     .chip.wide { font-size: clamp(11px, 3.1vw, 13.5px); }
-    .chip:active { transform: scale(0.9); }
+    .chip:active { transform: scale(0.9); box-shadow: 0 0 14px rgba(242, 220, 133, 0.65); }
     .chip:disabled { opacity: 0.30; cursor: not-allowed; }
 
     .chip.v10 { background: #2c6e91; }
@@ -1056,7 +1205,7 @@
         <span class="label-xs">Bakiye</span>
         <span class="balance-val" id="balance">$1,000</span>
         <div class="table-progress">
-          <div class="table-progress-text" id="tableProgressText">Masa 1 · Hedef $2,500</div>
+          <div class="table-progress-text" id="tableProgressText">Masa 1 · Hedef $1,800</div>
           <div class="progress-track">
             <div class="progress-fill" id="tableProgressFill"></div>
           </div>
@@ -1089,9 +1238,12 @@
 
       <div class="center-info">
         <div class="status-banner" id="statusMsg">Bahsini seç ve başla</div>
-        <div class="bet-pill">
-          <span>Bahis:</span>
-          <strong id="betDisplay">$0</strong>
+        <div class="pill-row">
+          <div class="bet-pill" id="betPill">
+            <span>Bahis:</span>
+            <strong id="betDisplay">$0</strong>
+          </div>
+          <div class="streak-pill hidden" id="streakPill">🔥 1</div>
         </div>
         <div class="shoe-note limit-line" id="tableLimitInfo">Klasik Masa · Min $10 · Max $250</div>
         <div class="shoe-note" id="shoeInfo">Avrupa · 6 Deste · 312 Kart</div>
@@ -1161,9 +1313,11 @@
         <div class="stat-card"><div class="label-xs">Mağlubiyet</div><div class="stat-num" id="stLoss">0</div></div>
         <div class="stat-card"><div class="label-xs">Berabere</div><div class="stat-num" id="stPush">0</div></div>
         <div class="stat-card"><div class="label-xs">Blackjack</div><div class="stat-num" id="stBj">0</div></div>
+        <div class="stat-card"><div class="label-xs">En Yüksek Bakiye</div><div class="stat-num" id="stBest">$1,000</div></div>
+        <div class="stat-card"><div class="label-xs">En Uzun Seri</div><div class="stat-num gold" id="stBestStreak">0</div></div>
         <div class="stat-card" style="grid-column: span 2;">
-          <div class="label-xs">En Yüksek Bakiye</div>
-          <div class="stat-num" id="stBest">$1,000</div>
+          <div class="label-xs">Toplam Seri Bonusu</div>
+          <div class="stat-num green" id="stStreakBonus">$0</div>
         </div>
       </div>
 
@@ -1243,7 +1397,7 @@
         <div class="setting-inline">
           <div>
             <div class="setting-title">Ses Efektleri</div>
-            <div class="setting-sub">Kart sürtünme ve sonuç sesleri</div>
+            <div class="setting-sub">MP3 kart, çip, karıştırma, çift kazanma ve masa atlama</div>
           </div>
           <button class="toggle-pill" id="soundToggleBtn">Açık</button>
         </div>
@@ -1255,6 +1409,29 @@
 
   <script>
     (() => {
+      // === SES DOSYASI AYARLARI ===
+      // Dosyalar 'sounds/' klasöründeyse './sounds/', doğrudan index.html yanındaysa './'
+      const SOUND_BASE = './sounds/';
+      const SOUND_FILES = {
+        card: 'card.mp3',
+        chip: 'chip.mp3',
+        shuffle: 'shuffle.mp3',
+        win1: 'win1.mp3',
+        win2: 'win2.mp3',
+        levelup: 'levelup.mp3'
+      };
+      // Her sesin seviyesini ayrı ayrı ayarlayabilirsin (0.0 – 1.5 arası)
+      const SOUND_VOLUMES = {
+        card: 0.85,
+        chip: 0.75,
+        shuffle: 0.85,
+        win1: 0.75,
+        win2: 0.75,
+        levelup: 0.90
+      };
+      // win2'nin win1'den kaç saniye sonra gireceği (0 = aynı anda)
+      const WIN2_DELAY = 0;
+
       const SUITS = [
         { s: '♠', red: false },
         { s: '♥', red: true },
@@ -1268,8 +1445,9 @@
       const RESHUFFLE_AT = 78;
       const MAX_SPLIT_HANDS = 4;
       const MAX_HISTORY = 120;
+      const PRESTIGE_STEP = 60000;
 
-      // 5 Masalı İlerleme Sistemi
+      // 5 Masalı İlerleme Sistemi (Yumuşatılmış Hedefler)
       const TABLES = [
         {
           level: 1,
@@ -1279,7 +1457,7 @@
           themeColor: '#062118',
           deckMark: '♠\uFE0E',
           startBalance: 1000,
-          target: 2500,
+          target: 1800,
           min: 10,
           max: 250,
           chips: [10, 25, 50, 100, 250]
@@ -1291,8 +1469,8 @@
           swatch: '#1d4e78',
           themeColor: '#081829',
           deckMark: '♣\uFE0E',
-          startBalance: 2500,
-          target: 6000,
+          startBalance: 1800,
+          target: 3800,
           min: 25,
           max: 500,
           chips: [25, 50, 100, 250, 500]
@@ -1304,8 +1482,8 @@
           swatch: '#7a212e',
           themeColor: '#28080e',
           deckMark: '♦\uFE0E',
-          startBalance: 6000,
-          target: 15000,
+          startBalance: 3800,
+          target: 10000,
           min: 100,
           max: 2000,
           chips: [100, 250, 500, 1000, 2000]
@@ -1317,8 +1495,8 @@
           swatch: '#4d2a6e',
           themeColor: '#180b26',
           deckMark: '♠\uFE0E',
-          startBalance: 15000,
-          target: 40000,
+          startBalance: 10000,
+          target: 25000,
           min: 250,
           max: 5000,
           chips: [250, 500, 1000, 2500, 5000]
@@ -1330,8 +1508,8 @@
           swatch: '#2a2e33',
           themeColor: '#0b0d0f',
           deckMark: '★\uFE0E',
-          startBalance: 40000,
-          target: 100000,
+          startBalance: 25000,
+          target: 60000,
           min: 500,
           max: 10000,
           chips: [500, 1000, 2500, 5000, 10000]
@@ -1390,8 +1568,11 @@
         tableDowns: 0,
         bankruptcies: 0,
         trophies: 0,
-        prestigeNext: 100000,
+        prestigeNext: PRESTIGE_STEP,
         themeOverride: 'auto',
+        winStreak: 0,
+        bestStreak: 0,
+        streakBonusTotal: 0,
         wins: 0,
         losses: 0,
         pushes: 0,
@@ -1415,6 +1596,10 @@
       let playerHands = [];
       let activeHandIndex = 0;
       let audioCtx = null;
+      const soundRawBuffers = {};
+      const soundBuffers = {};
+      let soundPreloadPromise = null;
+      let soundDecodePromise = null;
       let actionLock = false;
       let pendingBankrupt = false;
       let bankruptTimer = null;
@@ -1422,6 +1607,10 @@
       let resetBalConfirmTimer = null;
       let resetAllConfirmTimer = null;
       let renderedChipsLevel = -1;
+      let displayedBalance = save.balance;
+      let balAnimRaf = null;
+      let balGlowTimer = null;
+      let betGlowTimer = null;
 
       const el = (id) => document.getElementById(id);
       const balanceEl = el('balance');
@@ -1436,7 +1625,9 @@
       const playerHandsEl = el('playerHands');
       const playerScoreEl = el('playerScore');
       const statusMsgEl = el('statusMsg');
+      const betPillEl = el('betPill');
       const betDisplayEl = el('betDisplay');
+      const streakPillEl = el('streakPill');
       const tableLimitInfoEl = el('tableLimitInfo');
       const shoeInfoEl = el('shoeInfo');
       const betControls = el('betControls');
@@ -1510,7 +1701,11 @@
             ? rawTheme
             : 'auto';
           const trophies = Math.max(0, Number(p.trophies) || 0);
-          const prestigeNext = Math.max(100000, Number(p.prestigeNext) || (trophies + 1) * 100000);
+          let prestigeNext = Number(p.prestigeNext) || (trophies + 1) * PRESTIGE_STEP;
+          if (trophies === 0 && prestigeNext === 100000) prestigeNext = PRESTIGE_STEP;
+          prestigeNext = Math.max(PRESTIGE_STEP, prestigeNext);
+          const winStreak = Math.max(0, Number(p.winStreak) || 0);
+          const bestStreak = Math.max(winStreak, Number(p.bestStreak) || 0);
           return {
             ...def,
             ...p,
@@ -1523,6 +1718,9 @@
             bankruptcies: Math.max(0, Number(p.bankruptcies) || 0),
             trophies,
             prestigeNext,
+            winStreak,
+            bestStreak,
+            streakBonusTotal: Math.max(0, Number(p.streakBonusTotal) || 0),
             themeOverride: validTheme,
             speed: validSpeed,
             coachEnabled: Boolean(p.coachEnabled),
@@ -1551,6 +1749,27 @@
         if (save.balanceHistory.length > MAX_HISTORY) {
           save.balanceHistory = save.balanceHistory.slice(-MAX_HISTORY);
         }
+      }
+
+      function getStreakRate(streak) {
+        if (streak >= 5) return 0.50;
+        if (streak >= 3) return 0.25;
+        return 0;
+      }
+
+      function applyRoundStreak(baseNet) {
+        if (baseNet > 0) {
+          save.winStreak = (save.winStreak || 0) + 1;
+          if (save.winStreak > (save.bestStreak || 0)) save.bestStreak = save.winStreak;
+          const rate = getStreakRate(save.winStreak);
+          const bonus = rate > 0 ? Math.round(baseNet * rate) : 0;
+          if (bonus > 0) save.streakBonusTotal = (save.streakBonusTotal || 0) + bonus;
+          return { streak: save.winStreak, rate, bonus };
+        }
+        if (baseNet < 0) {
+          save.winStreak = 0;
+        }
+        return { streak: save.winStreak || 0, rate: 0, bonus: 0 };
       }
 
       function recordLoss(reasonKey, reasonLabel, pCards, dCards, betAmt) {
@@ -1666,66 +1885,442 @@
         }
       }
 
-      function beep(freq = 420, duration = 0.05, type = 'triangle', vol = 0.08) {
-        if (!save.sound) return;
+      // === GERÇEK MP3 SES MOTORU (Web Audio Buffer + Yedek Sentez) ===
+      function getAudioCtx() {
+        if (!save.sound) return null;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch {}
+          if (audioCtx.state !== 'running' && audioCtx.state !== 'closed') {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch {
+          return null;
+        }
       }
 
-      function playFanfare() {
-        beep(523, 0.12, 'triangle', 0.09);
-        setTimeout(() => beep(659, 0.12, 'triangle', 0.09), 110);
-        setTimeout(() => beep(784, 0.22, 'sine', 0.1), 220);
+      async function fetchSoundBytes(fileName) {
+        const candidates = SOUND_BASE === './'
+          ? [`./${fileName}`]
+          : [`${SOUND_BASE}${fileName}`, `./${fileName}`];
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url);
+            if (res && res.ok) {
+              const buf = await res.arrayBuffer();
+              if (buf && buf.byteLength > 0) return buf;
+            }
+          } catch {}
+        }
+        return null;
+      }
+
+      function preloadSoundBytes() {
+        if (soundPreloadPromise) return soundPreloadPromise;
+        if (!location.protocol.startsWith('http')) {
+          soundPreloadPromise = Promise.resolve();
+          return soundPreloadPromise;
+        }
+        soundPreloadPromise = Promise.all(
+          Object.entries(SOUND_FILES).map(async ([key, fileName]) => {
+            const bytes = await fetchSoundBytes(fileName);
+            if (bytes) soundRawBuffers[key] = bytes;
+          })
+        );
+        return soundPreloadPromise;
+      }
+
+      function decodeArrayBuffer(ctx, buf) {
+        return new Promise((resolve, reject) => {
+          try {
+            const copy = buf.slice(0);
+            const maybePromise = ctx.decodeAudioData(copy, resolve, reject);
+            if (maybePromise && typeof maybePromise.then === 'function') {
+              maybePromise.then(resolve, reject);
+            }
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function ensureSoundDecoded() {
+        const ctx = getAudioCtx();
+        if (!ctx) return Promise.resolve();
+        if (soundDecodePromise) return soundDecodePromise;
+        soundDecodePromise = (async () => {
+          await preloadSoundBytes();
+          await Promise.all(
+            Object.entries(soundRawBuffers).map(async ([key, bytes]) => {
+              if (soundBuffers[key]) return;
+              try {
+                soundBuffers[key] = await decodeArrayBuffer(ctx, bytes);
+              } catch {}
+            })
+          );
+        })();
+        return soundDecodePromise;
+      }
+
+      function unlockAudio() {
+        if (!save.sound) return;
+        getAudioCtx();
+        ensureSoundDecoded();
+      }
+
+      function playBuffer(key, { rate = 1, volume = null, delay = 0 } = {}) {
+        const ctx = getAudioCtx();
+        const buffer = soundBuffers[key];
+        if (!ctx || !buffer) return false;
+        try {
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.playbackRate.value = rate;
+
+          const gain = ctx.createGain();
+          gain.gain.value = volume === null ? (SOUND_VOLUMES[key] ?? 0.85) : volume;
+
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(ctx.currentTime + Math.max(0, delay));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function playTone(ctx, freq, startOffset, duration, type = 'triangle', vol = 0.08, overtoneVol = 0) {
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+
+        if (overtoneVol > 0) {
+          const ov = ctx.createOscillator();
+          const og = ctx.createGain();
+          ov.type = 'sine';
+          ov.frequency.setValueAtTime(freq * 2, now);
+          og.gain.setValueAtTime(0.0001, now);
+          og.gain.linearRampToValueAtTime(overtoneVol, now + 0.008);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.72);
+          ov.connect(og);
+          og.connect(ctx.destination);
+          ov.start(now);
+          ov.stop(now + duration + 0.02);
+        }
       }
 
       function playCardSound(pitch = 1) {
-        if (!save.sound) return;
+        const jitter = 0.96 + Math.random() * 0.08;
+        if (playBuffer('card', { rate: pitch * jitter })) return;
+
+        // Yedek sentetik kart sesi
+        const ctx = getAudioCtx();
+        if (!ctx) return;
         try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = ctx.currentTime;
+          const dur = 0.075;
+          const size = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, size, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
 
-          const now = audioCtx.currentTime;
-          const duration = 0.085;
-          const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          const data = buffer.getChannelData(0);
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
 
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = Math.random() * 2 - 1;
-          }
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(2800 * pitch, now);
+          bp.frequency.exponentialRampToValueAtTime(1100 * pitch, now + dur);
+          bp.Q.value = 1.9;
 
-          const noise = audioCtx.createBufferSource();
-          noise.buffer = buffer;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.24, now + 0.01);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(2200 * pitch, now);
-          filter.frequency.exponentialRampToValueAtTime(950 * pitch, now + duration);
-          filter.Q.value = 1.6;
-
-          const gain = audioCtx.createGain();
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.28, now + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-          noise.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
+          noise.connect(bp);
+          bp.connect(ng);
+          ng.connect(ctx.destination);
           noise.start(now);
-          noise.stop(now + duration);
+          noise.stop(now + dur);
+
+          const tapTime = now + 0.032;
+          const tapOsc = ctx.createOscillator();
+          const tapGain = ctx.createGain();
+          tapOsc.type = 'triangle';
+          tapOsc.frequency.setValueAtTime(195 * pitch, tapTime);
+          tapOsc.frequency.exponentialRampToValueAtTime(72, tapTime + 0.045);
+          tapGain.gain.setValueAtTime(0.0001, tapTime);
+          tapGain.gain.linearRampToValueAtTime(0.11, tapTime + 0.004);
+          tapGain.gain.exponentialRampToValueAtTime(0.0001, tapTime + 0.05);
+          tapOsc.connect(tapGain);
+          tapGain.connect(ctx.destination);
+          tapOsc.start(tapTime);
+          tapOsc.stop(tapTime + 0.055);
         } catch {}
+      }
+
+      function playChipSound(pitch = 1) {
+        if (playBuffer('chip', { rate: pitch })) return;
+
+        // Yedek sentetik çip sesi
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          playTone(ctx, 2100 * pitch, 0, 0.032, 'triangle', 0.05);
+          playTone(ctx, 3450 * pitch, 0.008, 0.028, 'sine', 0.035);
+        } catch {}
+      }
+
+      function playShuffleSound() {
+        if (playBuffer('shuffle', { rate: 1 })) return;
+        playCardSound(0.95);
+        setTimeout(() => playCardSound(1.06), 95);
+      }
+
+      function playCoinClink(ctx, offset = 0, pitch = 1) {
+        playTone(ctx, 2950 * pitch, offset, 0.08, 'sine', 0.026);
+        playTone(ctx, 4120 * pitch, offset + 0.018, 0.065, 'sine', 0.018);
+      }
+
+      function playWinSound(isBig = false, streak = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+
+        // Çift gerçek ses: win1.mp3 + win2.mp3 aynı anda
+        const has1 = Boolean(soundBuffers.win1);
+        const has2 = Boolean(soundBuffers.win2);
+        if (has1 || has2) {
+          const startAt = ctx.currentTime;
+          const startBuf = (key, delay = 0) => {
+            const buf = soundBuffers[key];
+            if (!buf) return;
+            try {
+              const src = ctx.createBufferSource();
+              src.buffer = buf;
+              const gain = ctx.createGain();
+              gain.gain.value = SOUND_VOLUMES[key] ?? 0.75;
+              src.connect(gain);
+              gain.connect(ctx.destination);
+              src.start(startAt + Math.max(0, delay));
+            } catch {}
+          };
+          if (has1) startBuf('win1', 0);
+          if (has2) startBuf('win2', WIN2_DELAY);
+          return;
+        }
+
+        // Yedek sentetik kazanma sesi (MP3 yüklenmediyse)
+        try {
+          const big = isBig || streak >= 3;
+          playTone(ctx, 523.25, 0.00, 0.16, 'triangle', 0.075, 0.022);
+          playTone(ctx, 659.25, 0.07, 0.18, 'triangle', 0.08, 0.024);
+          playTone(ctx, 783.99, 0.14, 0.24, 'triangle', 0.085, 0.028);
+          playCoinClink(ctx, 0.09, 1.0);
+          if (big) {
+            playTone(ctx, 1046.50, 0.21, 0.34, 'sine', 0.095, 0.025);
+            playCoinClink(ctx, 0.20, 1.18);
+          }
+        } catch {}
+      }
+
+      function playLevelUpSound(delay = 0) {
+        if (playBuffer('levelup', { rate: 1, delay })) return;
+
+        // Yedek sentetik masa atlama fanfarı
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          playTone(ctx, 523.25, delay + 0.00, 0.18, 'triangle', 0.08, 0.025);
+          playTone(ctx, 659.25, delay + 0.09, 0.18, 'triangle', 0.085, 0.025);
+          playTone(ctx, 783.99, delay + 0.18, 0.22, 'triangle', 0.09, 0.03);
+          playTone(ctx, 1046.50, delay + 0.27, 0.40, 'sine', 0.10, 0.03);
+          playCoinClink(ctx, delay + 0.26, 1.15);
+          playCoinClink(ctx, delay + 0.36, 1.32);
+        } catch {}
+      }
+
+      function playLossSound() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          playTone(ctx, 293.66, 0.00, 0.16, 'triangle', 0.065);
+          playTone(ctx, 220.00, 0.10, 0.24, 'triangle', 0.06);
+        } catch {}
+      }
+
+      function playPushSound() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          playTone(ctx, 440, 0.00, 0.07, 'sine', 0.045);
+          playTone(ctx, 440, 0.09, 0.07, 'sine', 0.035);
+        } catch {}
+      }
+
+      function playClickTone(freq = 360, dur = 0.04) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try { playTone(ctx, freq, 0, dur, 'sine', 0.045); } catch {}
+      }
+
+      // === GÖRSEL EFEKTLER: Yüzen +$, Çip Parlaması, Bakiye Sayacı ===
+      function animateBalanceTo(targetVal, animate = true) {
+        if (balAnimRaf) {
+          cancelAnimationFrame(balAnimRaf);
+          balAnimRaf = null;
+        }
+        if (!animate) {
+          displayedBalance = targetVal;
+          balanceEl.textContent = fmt(targetVal);
+          balanceEl.classList.remove('bal-glow');
+          return;
+        }
+        const from = displayedBalance;
+        const to = targetVal;
+        const delta = to - from;
+        if (Math.abs(delta) < 0.5) {
+          displayedBalance = to;
+          balanceEl.textContent = fmt(to);
+          return;
+        }
+
+        const duration = delta > 0 ? Math.min(680, Math.max(360, speedCfg().flyMs + 140)) : 220;
+        const start = performance.now();
+
+        if (delta > 0) {
+          balanceEl.classList.remove('bal-glow');
+          void balanceEl.offsetWidth;
+          balanceEl.classList.add('bal-glow');
+          clearTimeout(balGlowTimer);
+          balGlowTimer = setTimeout(() => balanceEl.classList.remove('bal-glow'), duration + 160);
+        }
+
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          displayedBalance = from + delta * eased;
+          balanceEl.textContent = fmt(displayedBalance);
+          if (t < 1) {
+            balAnimRaf = requestAnimationFrame(step);
+          } else {
+            displayedBalance = to;
+            balanceEl.textContent = fmt(to);
+            balAnimRaf = null;
+          }
+        };
+        balAnimRaf = requestAnimationFrame(step);
+      }
+
+      function spawnFloatingMoney(anchorEl, mainText, subText = '', extraCls = '') {
+        if (!anchorEl) return;
+        const rect = anchorEl.getBoundingClientRect();
+        if (!rect.width && !rect.height) return;
+
+        const node = document.createElement('div');
+        node.className = 'float-pop' + (extraCls ? ' ' + extraCls : '');
+        const x = Math.max(72, Math.min(window.innerWidth - 72, rect.left + rect.width / 2));
+        const y = Math.max(92, rect.top + Math.min(24, rect.height * 0.2));
+        node.style.left = x + 'px';
+        node.style.top = y + 'px';
+
+        let html = `<div class="float-pop-main">${esc(mainText)}</div>`;
+        if (subText) html += `<div class="float-pop-sub">${esc(subText)}</div>`;
+        node.innerHTML = html;
+
+        document.body.appendChild(node);
+        const cleanup = () => node.remove();
+        node.addEventListener('animationend', cleanup, { once: true });
+        setTimeout(cleanup, 1450);
+      }
+
+      function spawnSparks(anchorEl, count = 10, isGold = false) {
+        if (!anchorEl) return;
+        const rect = anchorEl.getBoundingClientRect();
+        if (!rect.width && !rect.height) return;
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const colors = isGold
+          ? ['#fff4b8', '#f2dc85', '#ffb84d', '#8fffb6']
+          : ['#8fffb6', '#f2dc85', '#c8ffe0'];
+
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement('div');
+          sp.className = 'fx-spark';
+          const color = colors[i % colors.length];
+          sp.style.left = cx + 'px';
+          sp.style.top = cy + 'px';
+          sp.style.color = color;
+          sp.style.background = color;
+          document.body.appendChild(sp);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const dist = 36 + Math.random() * (isGold ? 68 : 44);
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 18;
+          const dur = 480 + Math.random() * 260;
+
+          if (sp.animate) {
+            const anim = sp.animate(
+              [
+                { transform: 'translate(-50%, -50%) scale(1.1)', opacity: 1 },
+                { transform: `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(0.2)`, opacity: 0 }
+              ],
+              { duration: dur, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+            anim.onfinish = () => sp.remove();
+            anim.oncancel = () => sp.remove();
+          } else {
+            sp.remove();
+          }
+          setTimeout(() => sp.remove(), dur + 120);
+        }
+      }
+
+      function triggerWinEffects({ totalNet, streak = 0, streakBonus = 0, isBJ = false, handNets = [] }) {
+        if (totalNet <= 0) return;
+
+        betPillEl.classList.remove('glow-win', 'glow-bj');
+        void betPillEl.offsetWidth;
+        const big = isBJ || streak >= 3;
+        betPillEl.classList.add(big ? 'glow-bj' : 'glow-win');
+        clearTimeout(betGlowTimer);
+        betGlowTimer = setTimeout(() => betPillEl.classList.remove('glow-win', 'glow-bj'), 1100);
+
+        const boxes = playerHandsEl.querySelectorAll('.hand-box');
+        if (boxes.length === 1) {
+          boxes[0].classList.remove('win-flash');
+          void boxes[0].offsetWidth;
+          boxes[0].classList.add('win-flash');
+          const sub = streakBonus > 0 ? `🔥 ${streak} Seri · +${fmt(streakBonus)}` : '';
+          spawnFloatingMoney(boxes[0], `+${fmt(totalNet)}`, sub, isBJ ? 'bj' : '');
+        } else {
+          boxes.forEach((b, i) => {
+            if ((handNets[i] || 0) > 0) {
+              b.classList.remove('win-flash');
+              void b.offsetWidth;
+              b.classList.add('win-flash');
+              spawnFloatingMoney(b, `+${fmt(handNets[i])}`, '', isBJ ? 'bj' : '');
+            }
+          });
+          if (streakBonus > 0) {
+            setTimeout(() => {
+              spawnFloatingMoney(betPillEl, `🔥 Seri +${fmt(streakBonus)}`, '', 'streak-only');
+            }, 140);
+          }
+        }
+
+        spawnSparks(betPillEl, big ? 18 : 10, big);
+        if (big && boxes[0]) spawnSparks(boxes[0], 12, true);
       }
 
       const fmt = (n) => '$' + Math.floor(n).toLocaleString('en-US');
@@ -1764,6 +2359,7 @@
           shoeDeckEl.classList.remove('shuffling');
           void shoeDeckEl.offsetWidth;
           shoeDeckEl.classList.add('shuffling');
+          playShuffleSound();
         }
       }
 
@@ -1811,6 +2407,7 @@
             bankruptTimer = null;
             pendingBankrupt = false;
             save.bankruptcies++;
+            save.winStreak = 0;
             if (save.tableLevel > 1) {
               save.tableLevel--;
               save.tableDowns++;
@@ -1822,7 +2419,7 @@
             pushBalanceHistory();
             applyTheme();
             persist();
-            beep(180, 0.25, 'sawtooth', 0.07);
+            playLossSound();
             const msg = save.tableLevel === 1 && tbl.level === 1
               ? 'İflas! $1,000 ile yeniden Masa 1'
               : `İflas! Masa ${t.level}: ${t.name} (${fmt(t.startBalance)})`;
@@ -1846,18 +2443,18 @@
           const nt = currentTable();
           lastBet = Math.min(Math.max(lastBet, nt.min), nt.max);
           applyTheme();
-          playFanfare();
+          playLevelUpSound(0.28);
           showToast('gold', `🎉 Masa ${nt.level}: ${nt.name} açıldı! (${fmt(nt.min)}–${fmt(nt.max)})`, 3400);
           return `Masa ${nt.level}: ${nt.name}!`;
         }
 
-        // Masa 5 prestij kupaları ($100,000 ve katları)
+        // Masa 5 prestij kupaları ($60,000 ve katları)
         if (save.tableLevel === TABLES.length && save.balance >= save.prestigeNext) {
           while (save.balance >= save.prestigeNext) {
             save.trophies++;
-            save.prestigeNext += 100000;
+            save.prestigeNext += PRESTIGE_STEP;
           }
-          playFanfare();
+          playLevelUpSound(0.28);
           showToast('gold', `🏆 Prestij Kupası #${save.trophies}! Sonraki hedef ${fmt(save.prestigeNext)}`, 3400);
           return `Kupa #${save.trophies}!`;
         }
@@ -1911,21 +2508,22 @@
       function renderChips(tbl) {
         if (renderedChipsLevel === tbl.level) return;
         renderedChipsLevel = tbl.level;
-        chipsRowEl.innerHTML = tbl.chips.map((v) => {
+        chipsRowEl.innerHTML = tbl.chips.map((v, idx) => {
           const label = formatChipLabel(v);
           const wide = label.length >= 4 ? ' wide' : '';
-          return `<button class="chip v${v}${wide}" data-val="${v}">${label}</button>`;
+          return `<button class="chip v${v}${wide}" data-val="${v}" data-idx="${idx}">${label}</button>`;
         }).join('');
         chipsRowEl.querySelectorAll('.chip').forEach(btn => {
           btn.addEventListener('click', () => {
             if (state !== 'BETTING' || pendingBankrupt) return;
             const v = Number(btn.dataset.val);
+            const idx = Number(btn.dataset.idx) || 0;
             const t = currentTable();
             const cap = Math.min(Math.floor(save.balance), t.max);
             if (currentBet + v <= cap) {
               currentBet += v;
               haptic(8);
-              beep(720, 0.03, 'sine', 0.05);
+              playChipSound(0.92 + idx * 0.08);
               render();
             }
           });
@@ -1976,6 +2574,28 @@
         renderThemeSelector();
       }
 
+      function renderStreakPill() {
+        const s = save.winStreak || 0;
+        if (s <= 0) {
+          streakPillEl.className = 'streak-pill hidden';
+          return;
+        }
+        const rate = getStreakRate(s);
+        let tierCls = '';
+        let txt = `🔥 ${s}`;
+        if (rate >= 0.5) {
+          tierCls = ' tier-2';
+          txt = `🔥 ${s} · +%50`;
+        } else if (rate >= 0.25) {
+          tierCls = ' tier-1';
+          txt = `🔥 ${s} · +%25`;
+        } else {
+          txt = `🔥 ${s}/3`;
+        }
+        streakPillEl.className = 'streak-pill' + tierCls;
+        streakPillEl.textContent = txt;
+      }
+
       function renderShoeVisual() {
         const ratio = Math.max(0.08, Math.min(1, shoe.length / TOTAL_CARDS));
         shoeDepthEl.style.height = Math.round(4 + ratio * 12) + 'px';
@@ -1994,12 +2614,13 @@
         }
       }
 
-      function render() {
+      function render(instantBalance = false) {
         const tbl = currentTable();
-        balanceEl.textContent = fmt(save.balance);
+        animateBalanceTo(save.balance, !instantBalance);
         tableLimitInfoEl.textContent = `${tbl.name} · Min ${fmt(tbl.min)} · Max ${fmt(tbl.max)}`;
         shoeInfoEl.textContent = `Avrupa · ${NUM_DECKS} Deste · ${shoe.length} Kart`;
         renderProgressHeader(tbl);
+        renderStreakPill();
         renderControlsUI();
         renderShoeVisual();
         renderChips(tbl);
@@ -2064,7 +2685,7 @@
           playerHandsEl.appendChild(box);
         });
 
-        // Newly drawn cards fly out of the deck
+        // Yeni çekilen kartlar desteden uçar
         if (pendingFlights.length > 0) {
           shoeDeckEl.classList.remove('dealing');
           void shoeDeckEl.offsetWidth;
@@ -2151,7 +2772,7 @@
 
           currentBet = bet;
           dealerCards = [];
-          playerHands = [{ cards: [], bet, done: false, fromSplit: false, splitAces: false, resultText: '', resultCls: '' }];
+          playerHands = [{ cards: [], bet, done: false, fromSplit: false, splitAces: false, resultText: '', resultCls: '', handNet: 0 }];
           activeHandIndex = 0;
           state = 'DEAL';
           setStatus('Kartlar dağıtılıyor...');
@@ -2166,16 +2787,30 @@
 
           if (pBJ) {
             if (!dealerCanBJ) {
-              save.balance += bet + bet * 1.5;
+              const baseProfit = bet * 1.5;
+              const st = applyRoundStreak(baseProfit);
+              const totalProfit = baseProfit + st.bonus;
+              save.balance += bet + totalProfit;
               save.wins++;
               save.blackjacks++;
               pushBalanceHistory();
               state = 'RESULT';
-              beep(880, 0.16, 'sine', 0.1);
+              playWinSound(true, st.streak);
               const note = evaluateProgress();
               persist();
-              setStatus(`Blackjack! +${fmt(bet * 1.5)}${note ? ' · ' + note : ''}`, 'win');
+              if (!note && (st.streak === 3 || st.streak === 5)) {
+                showToast('gold', `🔥 ${st.streak}'lü seri! +%${Math.round(st.rate * 100)} bonus aktif`, 2400);
+              }
+              const streakNote = st.bonus > 0 ? ` (+${fmt(st.bonus)} seri)` : '';
+              setStatus(`Blackjack! +${fmt(totalProfit)}${streakNote}${note ? ' · ' + note : ''}`, 'win');
               render();
+              triggerWinEffects({
+                totalNet: totalProfit,
+                streak: st.streak,
+                streakBonus: st.bonus,
+                isBJ: true,
+                handNets: [baseProfit]
+              });
               return;
             } else {
               setStatus('Blackjack! Krupiye kontrol ediliyor...');
@@ -2212,7 +2847,7 @@
           if (total > 21) {
             hand.done = true;
             setStatus(playerHands.length > 1 ? `El ${activeHandIndex + 1} battı` : "21'i geçtin!", 'lose');
-            beep(220, 0.14, 'sawtooth', 0.06);
+            playLossSound();
             await sleep(speedCfg().hitBust);
             await nextHandOrDealer();
           } else if (total === 21) {
@@ -2237,7 +2872,7 @@
           persist();
 
           hand.done = true;
-          beep(380, 0.05);
+          playClickTone(380, 0.05);
           await nextHandOrDealer();
         } finally {
           actionLock = false;
@@ -2284,8 +2919,8 @@
           const c1 = hand.cards[0];
           const c2 = hand.cards[1];
           const isAces = c1.rank === 'A';
-          const h1 = { cards: [c1], bet: hand.bet, done: isAces, fromSplit: true, splitAces: isAces, resultText: '', resultCls: '' };
-          const h2 = { cards: [c2], bet: hand.bet, done: isAces, fromSplit: true, splitAces: isAces, resultText: '', resultCls: '' };
+          const h1 = { cards: [c1], bet: hand.bet, done: isAces, fromSplit: true, splitAces: isAces, resultText: '', resultCls: '', handNet: 0 };
+          const h2 = { cards: [c2], bet: hand.bet, done: isAces, fromSplit: true, splitAces: isAces, resultText: '', resultCls: '', handNet: 0 };
 
           playerHands.splice(idx, 1, h1, h2);
           activeHandIndex = idx;
@@ -2377,6 +3012,7 @@
         let msgs = [];
         let totalBet = 0;
         let totalReturn = 0;
+        const handNets = [];
 
         for (const h of playerHands) {
           const betAmt = Number(h.bet);
@@ -2390,11 +3026,13 @@
               save.pushes++;
               h.resultText = 'Berabere';
               h.resultCls = 'push';
+              h.handNet = 0;
               msgs.push('Berabere');
             } else {
               recordLoss('dealerBJ', 'Krupiye Blackjack', h.cards, dealerCards, betAmt);
               h.resultText = 'Krup. BJ';
               h.resultCls = 'lose';
+              h.handNet = -betAmt;
               msgs.push('Krupiye BJ');
             }
           } else if (hIsNatBJ) {
@@ -2403,37 +3041,46 @@
             save.blackjacks++;
             h.resultText = 'Blackjack';
             h.resultCls = 'win';
+            h.handNet = betAmt * 1.5;
             msgs.push('Blackjack');
           } else if (pt > 21) {
             recordLoss('bust', "21'i Geçtin", h.cards, dealerCards, betAmt);
             h.resultText = 'Battın';
             h.resultCls = 'lose';
+            h.handNet = -betAmt;
             msgs.push('Battın');
           } else if (dt > 21 || pt > dt) {
             totalReturn += betAmt * 2;
             save.wins++;
             h.resultText = 'Kazandın';
             h.resultCls = 'win';
+            h.handNet = betAmt;
             msgs.push('Kazandın');
           } else if (pt === dt) {
             totalReturn += betAmt;
             save.pushes++;
             h.resultText = 'Berabere';
             h.resultCls = 'push';
+            h.handNet = 0;
             msgs.push('Berabere');
           } else {
             recordLoss('dealerHigher', 'Krupiye Yüksek', h.cards, dealerCards, betAmt);
             h.resultText = 'Kaybettin';
             h.resultCls = 'lose';
+            h.handNet = -betAmt;
             msgs.push('Kaybettin');
           }
+          handNets.push(h.handNet);
         }
 
-        save.balance += totalReturn;
+        const baseNet = totalReturn - totalBet;
+        const st = applyRoundStreak(baseNet);
+        const net = baseNet + st.bonus;
+
+        save.balance += totalReturn + st.bonus;
         pushBalanceHistory();
         state = 'RESULT';
 
-        const net = totalReturn - totalBet;
         let summary = '';
         if (playerHands.length === 2) {
           summary = `${msgs.join(' / ')} · `;
@@ -2446,22 +3093,37 @@
         let baseMsg = '';
         let baseCls = '';
         if (net > 0) {
-          beep(780, 0.14, 'sine', 0.09);
-          baseMsg = `${summary}${pNaturalBJ ? 'Blackjack!' : 'Kazandın!'} +${fmt(net)}`;
+          playWinSound(pNaturalBJ, st.streak);
+          const streakNote = st.bonus > 0 ? ` (+${fmt(st.bonus)} seri)` : '';
+          baseMsg = `${summary}${pNaturalBJ ? 'Blackjack!' : 'Kazandın!'} +${fmt(net)}${streakNote}`;
           baseCls = 'win';
         } else if (net === 0) {
+          playPushSound();
           baseMsg = `${summary}Berabere (${fmt(totalReturn)} iade)`;
           baseCls = 'push';
         } else {
-          beep(220, 0.15, 'sawtooth', 0.06);
+          playLossSound();
           baseMsg = `${summary}Kaybettin (${fmt(Math.abs(net))})`;
           baseCls = 'lose';
         }
 
         const progNote = evaluateProgress();
         persist();
+        if (!progNote && net > 0 && (st.streak === 3 || st.streak === 5)) {
+          showToast('gold', `🔥 ${st.streak}'lü seri! +%${Math.round(st.rate * 100)} bonus aktif`, 2400);
+        }
         setStatus(progNote ? `${baseMsg} · ${progNote}` : baseMsg, baseCls);
         render();
+
+        if (net > 0) {
+          triggerWinEffects({
+            totalNet: net,
+            streak: st.streak,
+            streakBonus: st.bonus,
+            isBJ: pNaturalBJ && !dBJ,
+            handNets
+          });
+        }
       }
 
       function renderBalanceChart() {
@@ -2538,6 +3200,8 @@
         el('stPush').textContent = save.pushes;
         el('stBj').textContent = save.blackjacks;
         el('stBest').textContent = fmt(save.best);
+        el('stBestStreak').textContent = save.bestStreak > 0 ? `🔥 ${save.bestStreak}` : '0';
+        el('stStreakBonus').textContent = (save.streakBonusTotal > 0 ? '+' : '') + fmt(save.streakBonusTotal || 0);
 
         const cOk = save.coach.correct;
         const cErr = save.coach.wrong;
@@ -2606,6 +3270,10 @@
         showToast(save.coachEnabled ? 'ok' : 'bad', save.coachEnabled ? 'Strateji Koçu açıldı' : 'Strateji Koçu kapatıldı', 1600);
       }
 
+      // İlk kullanıcı dokunuşunda Web Audio kilidini açıp MP3'leri belleğe çöz
+      document.addEventListener('pointerdown', unlockAudio, { passive: true });
+      document.addEventListener('touchstart', unlockAudio, { passive: true });
+
       // Events
       halfBetBtn.addEventListener('click', () => {
         if (state !== 'BETTING' || pendingBankrupt) return;
@@ -2614,7 +3282,7 @@
         if (cap < tbl.min) return;
         currentBet = Math.max(tbl.min, Math.min(cap, Math.floor(save.balance / 2)));
         haptic(10);
-        beep(700, 0.035, 'sine', 0.05);
+        playChipSound(1.15);
         render();
       });
 
@@ -2625,14 +3293,14 @@
         if (cap < tbl.min) return;
         currentBet = cap;
         haptic(14);
-        beep(760, 0.04, 'sine', 0.06);
+        playChipSound(1.28);
         render();
       });
 
       clearBetBtn.addEventListener('click', () => {
         currentBet = 0;
         haptic(8);
-        beep(300, 0.03);
+        playChipSound(0.75);
         render();
       });
 
@@ -2668,6 +3336,12 @@
         persist();
         haptic(8);
         renderControlsUI();
+        if (save.sound) {
+          unlockAudio();
+          ensureSoundDecoded().then(() => {
+            if (save.sound) playChipSound(1);
+          });
+        }
       });
 
       document.querySelectorAll('#speedGroup .seg-btn').forEach(btn => {
@@ -2715,6 +3389,7 @@
         clearPendingBankrupt();
         save.tableLevel = 1;
         save.balance = 1000;
+        save.winStreak = 0;
         save.balanceHistory = [1000];
         if (save.themeOverride !== 'auto' && Number(save.themeOverride) > save.maxTableUnlocked) {
           save.themeOverride = 'auto';
@@ -2729,7 +3404,7 @@
         setStatus('Aktif koşu Masa 1 ($1,000) olarak sıfırlandı');
         clearResetConfirmations();
         statsModal.classList.add('hidden');
-        render();
+        render(true);
       });
 
       resetAllBtn.addEventListener('click', () => {
@@ -2756,7 +3431,7 @@
         setStatus('Tüm veriler sıfırlandı');
         clearResetConfirmations();
         statsModal.classList.add('hidden');
-        render();
+        render(true);
       });
 
       const offlineStatus = el('offlineStatus');
@@ -2772,10 +3447,11 @@
         offlineStatus.textContent = 'Çevrimdışı mod için GitHub Pages üzerinden aç';
       }
 
+      preloadSoundBytes();
       applyTheme();
       applySpeedCSS();
       buildShoe(false);
-      render();
+      render(true);
     })();
   </script>
 </body>
