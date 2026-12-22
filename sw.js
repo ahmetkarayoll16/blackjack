@@ -8,6 +8,8 @@ const ASSETS = [
   './sounds/shuffle.mp3',
   './sounds/win1.mp3',
   './sounds/win2.mp3'
+  './sounds/blackjack.mp3 '
+  './sounds/streak.mp3'
 ];
 
 self.addEventListener('install', (event) => {
