@@ -1,9 +1,20 @@
-const CACHE_NAME = 'blackjack-pwa-v1';
-const ASSETS = ['./', './index.html'];
+const CACHE_NAME = 'blackjack-pwa-v2';
+const ASSETS = [
+  './',
+  './index.html',
+  './sounds/card.mp3',
+  './sounds/chip.mp3',
+  './sounds/levelup.mp3',
+  './sounds/shuffle.mp3',
+  './sounds/win1.mp3',
+  './sounds/win2.mp3'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+    )
   );
   self.skipWaiting();
 });
@@ -31,6 +42,14 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((res) => res || caches.match('./index.html')))
+      .catch(() =>
+        caches.match(event.request).then((res) => {
+          if (res) return res;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('', { status: 504 });
+        })
+      )
   );
 });
